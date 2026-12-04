@@ -1,0 +1,5 @@
+{
+	"name": "mermaid-kitty",
+	"version": "0.1.0",
+	"description": "Render ```mermaid fences in replies as inline images (kitty graphics) via mermaid-cli"
+}

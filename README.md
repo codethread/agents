@@ -1,16 +1,17 @@
 # agents
 
-An installable toolkit for Pi, Codex, and Claude Code. It ships Skillbox bundles, Pi extensions and themes, and a hooks-only harness plugin.
+An installable toolkit for Pi, Codex, and Claude Code. It ships Skillbox bundles, Pi extensions and themes, a hooks-only harness plugin, and a Claude Code mermaid mod.
 
 ## What is included
 
-| Path               | Consumer feature                                                           |
-| ------------------ | -------------------------------------------------------------------------- |
-| `pi/extensions/`   | Pi tools, messaging, prompt, CLI, and UI extensions                        |
-| `pi/themes/`       | Rose Pine themes for Pi                                                    |
-| `skillbox/`        | Repository-local skill bundles, including user-invoked workflow commands   |
-| `plugins/harness/` | Claude Code and Codex dialogue-capture hooks and Claude window-title hooks |
-| `.pi/`             | Project-local configuration used only while developing this repository     |
+| Path                     | Consumer feature                                                           |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `pi/extensions/`         | Pi tools, messaging, prompt, CLI, and UI extensions                        |
+| `pi/themes/`             | Rose Pine themes for Pi                                                    |
+| `skillbox/`              | Repository-local skill bundles, including user-invoked workflow commands   |
+| `plugins/harness/`       | Claude Code and Codex dialogue-capture hooks and Claude window-title hooks |
+| `plugins/mermaid-kitty/` | Claude Code mod drawing mermaid blocks as inline images (kitty graphics)   |
+| `.pi/`                   | Project-local configuration used only while developing this repository     |
 
 ## Install the Pi package
 
@@ -97,7 +98,7 @@ For Codex, add this checkout as a local marketplace and enable its `harness` plu
 codex plugin marketplace add /absolute/path/to/agents
 ```
 
-The Claude marketplace likewise exposes only `harness`. See the [hook reference](plugins/harness/README.md) for behavior and log schema. Codex does not directly run Pi extensions.
+The Claude marketplace also exposes the `mermaid-kitty` mod. See the [hook reference](plugins/harness/README.md) for behavior and log schema. Codex does not directly run Pi extensions.
 
 ## Development
 
