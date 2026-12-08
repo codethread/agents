@@ -11,7 +11,7 @@ alias = "default"
 description = "Install workspace dependencies, hooks, and generated skills"
 run = '''
 bun install --frozen-lockfile
-bun run --no-install skillbox sync
+bun run --no-install skillbox sync --frozen
 '''
 
 [tasks.lake-start]
