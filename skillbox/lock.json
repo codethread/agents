@@ -153,28 +153,16 @@
           "path": "skillbox/harness/agent-browser"
         },
         {
+          "name": "agent-session-introspection",
+          "directory": "agent-session-introspection",
+          "source": ".",
+          "path": "skillbox/harness/agent-session-introspection"
+        },
+        {
           "name": "bench",
           "directory": "bench",
           "source": ".",
           "path": "skillbox/harness/bench"
-        },
-        {
-          "name": "session-introspection-claude",
-          "directory": "session-introspection-claude",
-          "source": ".",
-          "path": "skillbox/harness/session-introspection-claude"
-        },
-        {
-          "name": "session-introspection-codex",
-          "directory": "session-introspection-codex",
-          "source": ".",
-          "path": "skillbox/harness/session-introspection-codex"
-        },
-        {
-          "name": "session-introspection-pi",
-          "directory": "session-introspection-pi",
-          "source": ".",
-          "path": "skillbox/harness/session-introspection-pi"
         },
         {
           "name": "tmux",
@@ -183,7 +171,7 @@
           "path": "skillbox/harness/tmux"
         }
       ],
-      "sourceHash": "62bf13bb6146505cef084c2b471c410fccef09153aa2fef551c9b0039e4113dc"
+      "sourceHash": "3bf9cafd450e929310617d7d5a82e29f1154a7039708b8df5fd6d7e418dd45f0"
     },
     "libs": {
       "members": [
@@ -310,25 +298,15 @@
       "directory": "agent-browser",
       "hash": "873854b39d27416c764821407ce239c2dc6427176bd4897a18255cd2dcc7452a"
     },
+    "agent-session-introspection": {
+      "bundle": "harness",
+      "directory": "agent-session-introspection",
+      "hash": "139389db768f36f4bc63836a77abc94b67fecbfdae9be07fd090ef5088a04efb"
+    },
     "bench": {
       "bundle": "harness",
       "directory": "bench",
-      "hash": "5f6bcafea7c5a4a00fc22c91683e5299aeea7f16217cb40cb937a175c23da8db"
-    },
-    "session-introspection-claude": {
-      "bundle": "harness",
-      "directory": "session-introspection-claude",
-      "hash": "6347675321563102266851c1a15bf30da2215acfceacc7238a274dc513ca0fbe"
-    },
-    "session-introspection-codex": {
-      "bundle": "harness",
-      "directory": "session-introspection-codex",
-      "hash": "1e8dd4bb70fa2770fa621c8f24b0c4323a6f74abf00bb35a52d6fb81dd80ec3b"
-    },
-    "session-introspection-pi": {
-      "bundle": "harness",
-      "directory": "session-introspection-pi",
-      "hash": "705687c4179edb4f96842ae0151c7eb40d4f2f97686e11f96529672a96851406"
+      "hash": "30fce40cb9ee462e39e53ad20fe60692472cd7541878b123f69270f82c433285"
     },
     "tmux": {
       "bundle": "harness",

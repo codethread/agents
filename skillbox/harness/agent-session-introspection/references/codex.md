@@ -1,56 +1,16 @@
----
-name: session-introspection-codex
-description: "Practical Codex session forensics quickstart. Use when the user wants to inspect Codex dialogue logs captured by this repo's harness Codex hooks, locate the current or recent Codex conversation, extract user/assistant dialogue, audit file/tool activity, or fall back to raw Codex rollout JSONL sessions when the stable dialogue log is missing."
----
-
 # Codex Session Introspection
 
 Operational notes and a small jq cookbook for inspecting Codex session history.
 
-## Version-first workflow
+## Versions
 
-Always run `codex --version` first and record the installed version. Then locate
-the session using the guidance below.
+Writer version: `session_meta.payload.cli_version` in raw rollouts. The desktop app can run a different version from the shell CLI.
 
-For raw rollouts, inspect `session_meta.payload.cli_version`. The desktop app
-can use a different version from the shell CLI.
-
-```text
-Run version command -> locate session -> inspect version evidence
-  |-- writer version identified -> read its reference
-  `-- no writer version identified -> assume the latest reference applies
-```
-
-Read the selected reference before parsing schema-dependent fields or using its
-queries. If the writer version is absent or ambiguous, assume the **latest
-reference** below works; do not infer a release from timestamps. Keep session
-files read-only.
-
-For an unlisted installed or writer version, inspect representative records and
-available source/types/docs for that version against the latest reference. If
-queries fail or shapes differ, investigate the actual records before interpreting
-an empty result as missing activity.
-
-- If the covered schemas are unchanged, add the exact version to the table with
-  **No change** and link directly to the existing comprehensive reference.
-- If schemas differ, create `references/<version>.md`. Copy all still-applicable
-  schema details, caveats, and queries from the previous reference, then update
-  the differences. Each reference must stand alone; do not create delta-only
-  files or chains of references to older versions.
-- Record the verification evidence and its scope in the reference or table;
-  do not claim compatibility from a version number alone. Update the table and
-  latest-reference marker when applicable. Preserve references for older sessions.
-- Make these updates in the source skills under
-  `~/dev/projects/agents/skillbox/harness/session-introspection-codex/`,
-  not a generated skill installation. Follow that repository’s instructions, validate
-  the changes, and **commit the updated skill, reference, and related docs in the
-  agents repository** as part of the introspection work.
-
-| Harness version      | Schema reference                                                        | No change                                                  |
-| -------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `0.165.0-alpha.1.2`  | [0.165.0-alpha.1.2](references/0.165.0-alpha.1.2.md) — latest reference | Observed final-answer phase and realtime transcript stream |
-| `0.156.1`            | [0.156.1](references/0.156.1.md)                                        | Baseline                                                   |
-| `0.155.0-alpha.16.4` | [0.156.1](references/0.156.1.md)                                        | Yes — covered rollout fields match local app records       |
+| Harness version      | Schema reference                                                                       | No change                                                  |
+| -------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `0.165.0-alpha.1.2`  | [references/codex/0.165.0-alpha.1.2.md](codex/0.165.0-alpha.1.2.md) — latest reference | Observed final-answer phase and realtime transcript stream |
+| `0.156.1`            | [references/codex/0.156.1.md](codex/0.156.1.md)                                        | Baseline                                                   |
+| `0.155.0-alpha.16.4` | [references/codex/0.156.1.md](codex/0.156.1.md)                                        | Yes — covered rollout fields match local app records       |
 
 ## Prefer the stable dialogue log
 

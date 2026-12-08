@@ -86,7 +86,7 @@ The `discussion` bundle imports design and interview guidance from [mattpocock/s
 
 The destination id `agents` combines the selected upstream bundles and is added to the consuming project's `install` list. Skillbox copies skills and their supporting files into `.agents/skills/` and links `.claude/skills` to it. Commit `skillbox/config.json` and `skillbox/lock.json` in the consuming project; restore with `bunx @codethread/skillbox@0.5.0 sync`. Git sources remain pinned until an explicit reviewed update. It rejects existing unmanaged skill directories rather than overwriting them. Keep source changes in this repository's bundles, not in generated client copies.
 
-Former slash commands are user-invoked skills: Claude Code uses `/<name>`, Pi uses `/skill:<name>`, and Codex uses `$<name>`. In Pi, trust/approve the consuming project to enable project-local skill discovery. Related commands use domain-first names so they group together in skill pickers: `session-introspection-{claude,codex,pi}` and `git-{commit,worktree-cleanup}`. Use `declutter` for session cleanup, including harvesting durable outcomes before removing completed plan/task artifacts.
+Former slash commands are user-invoked skills: Claude Code uses `/<name>`, Pi uses `/skill:<name>`, and Codex uses `$<name>`. In Pi, trust/approve the consuming project to enable project-local skill discovery. Related commands use domain-first names so they group together in skill pickers, such as `git-{commit,worktree-cleanup}`. `agent-session-introspection` covers Claude Code, Codex and Pi sessions in one skill, with a reference per harness. Use `declutter` for session cleanup, including harvesting durable outcomes before removing completed plan/task artifacts.
 
 ## Harness hooks
 

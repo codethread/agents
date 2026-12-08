@@ -1,55 +1,15 @@
----
-name: session-introspection-claude
-description: "Practical Claude Code session forensics quickstart. Use when the user wants to inspect Claude Code .jsonl session transcripts, locate a session from a message they saw in the UI, extract user/assistant messages, audit tool calls (reads, edits, writes, bash), pull a tool result for a given request, or check session cost/usage (deferred to ccusage). Covers the on-disk session schema, the ~/.claude (or CLAUDE_CONFIG_DIR) layout, and the harness plugin's stable dialogue log for clean user/assistant Q&A extraction."
----
-
 # Claude Code Session Introspection
 
 Operational notes and a small jq cookbook for inspecting Claude Code session
 transcripts.
 
-## Version-first workflow
+## Versions
 
-Always run `claude --version` first and record the installed version. Then locate
-the session using the guidance below.
+Writer version: `version` on conversation entries. A resumed session can contain entries from several Claude Code versions.
 
-Inspect `version` on conversation entries. A resumed session can contain
-entries from several Claude Code versions; use the matching reference for each.
-
-```text
-Run version command -> locate session -> inspect version evidence
-  |-- writer version identified -> read its reference
-  `-- no writer version identified -> assume the latest reference applies
-```
-
-Read the selected reference before parsing schema-dependent fields or using its
-queries. If the writer version is absent or ambiguous, assume the **latest
-reference** below works; do not infer a release from timestamps. Keep session
-files read-only.
-
-For an unlisted installed or writer version, inspect representative records and
-available source/types/docs for that version against the latest reference. If
-queries fail or shapes differ, investigate the actual records before interpreting
-an empty result as missing activity.
-
-- If the covered schemas are unchanged, add the exact version to the table with
-  **No change** and link directly to the existing comprehensive reference.
-- If schemas differ, create `references/<version>.md`. Copy all still-applicable
-  schema details, caveats, and queries from the previous reference, then update
-  the differences. Each reference must stand alone; do not create delta-only
-  files or chains of references to older versions.
-- Record the verification evidence and its scope in the reference or table;
-  do not claim compatibility from a version number alone. Update the table and
-  latest-reference marker when applicable. Preserve references for older sessions.
-- Make these updates in the source skills under
-  `~/dev/projects/agents/skillbox/harness/session-introspection-claude/`,
-  not a generated skill installation. Follow that repository’s instructions, validate
-  the changes, and **commit the updated skill, reference, and related docs in the
-  agents repository** as part of the introspection work.
-
-| Harness version | Schema reference                                    | No change |
-| --------------- | --------------------------------------------------- | --------- |
-| `2.1.223`       | [2.1.223](references/2.1.223.md) — latest reference | Baseline  |
+| Harness version | Schema reference                                                               | No change |
+| --------------- | ------------------------------------------------------------------------------ | --------- |
+| `2.1.223`       | [references/claude-code/2.1.223.md](claude-code/2.1.223.md) — latest reference | Baseline  |
 
 ## Prefer stable sources first
 
