@@ -17,6 +17,7 @@ You already know Mermaid syntax. These are the things that break it.
 - **Indentation is fine** (2 spaces is conventional), but mixing tabs and spaces inside one diagram breaks the parser. Pick one.
 - **`graph` vs `flowchart`** are aliases for the same diagram. Pick one and stick to it within a diagram.
 - **Newlines matter.** Don't put two statements on one line without `;` between them: `A --> B; B --> C` works, `A --> B B --> C` doesn't.
+- **`;` inside sequence-diagram text ends the statement.** In `sequenceDiagram`, `A->>B: wake; assert` and `Note over A,B: start; stop` break at the `;`, and quoting does not help. Write `,` or Mermaid's entity `#59;`, which renders as `;`.
 
 ## When rendering inside HTML
 

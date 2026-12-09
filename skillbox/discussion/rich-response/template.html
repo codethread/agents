@@ -1124,8 +1124,42 @@
 		</script>
 
 		<script>
+			// Diagram render status for the publisher's headless check. Each renderer
+			// tracks a promise resolving to "ok", "error" or "unavailable"; once all
+			// settle, <html data-diagrams> holds the combined result.
+			const richResponseDiagrams = (() => {
+				const tasks = [];
+				const escapeHtml = (text) =>
+					text.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]);
+				document.addEventListener("DOMContentLoaded", async () => {
+					if (!tasks.length) return;
+					const results = await Promise.all(tasks);
+					document.documentElement.dataset.diagrams = results.includes("error")
+						? "error"
+						: results.includes("unavailable")
+							? "unavailable"
+							: "ok";
+				});
+				return {
+					track(task) {
+						document.documentElement.dataset.diagrams = "pending";
+						tasks.push(task);
+					},
+					fail(el, label, error) {
+						const message = String(error?.message || error);
+						console.error(`[${label.toLowerCase()}] render failed:`, message, error);
+						el.dataset.diagramError = message;
+						el.insertAdjacentHTML(
+							"beforebegin",
+							`<div class="callout error"><div class="callout-title">${label} render error</div>` +
+								`<code>${escapeHtml(message)}</code></div>`,
+						);
+					},
+				};
+			})();
+
 			const enhanceMermaidDiagrams = async () => {
-				const diagrams = [...document.querySelectorAll(".mermaid svg")];
+				const diagrams = [...document.querySelectorAll(".mermaid:not([data-diagram-error]) svg")];
 				if (!diagrams.length) return;
 
 				await new Promise((resolve, reject) => {
@@ -1224,42 +1258,40 @@
 -->
 		<script>
 			if (document.querySelector(".mermaid")) {
-				const s = document.createElement("script");
-				s.src = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
-				s.onload = async () => {
-					try {
-						window.mermaid.initialize({
-							startOnLoad: false,
-							securityLevel: "loose",
-							...richResponseTheme.mermaidTheme(),
-						});
-						await window.mermaid.run({ querySelector: ".mermaid" });
-						try {
-							await enhanceMermaidDiagrams();
-						} catch (e) {
-							console.error("[mermaid] zoom controls unavailable:", e?.message || e, e);
-						}
-					} catch (e) {
-						console.error("[mermaid] render failed:", e?.message || e, e);
-						document.querySelectorAll(".mermaid").forEach((el) => {
-							if (!el.dataset.mermaidError) {
-								el.dataset.mermaidError = "1";
-								el.insertAdjacentHTML(
-									"beforebegin",
-									'<div class="callout error"><div class="callout-title">Mermaid render error</div>' +
-										"<code>" +
-										String(e?.message || e).replace(
-											/[<>&]/g,
-											(c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c],
-										) +
-										"</code></div>",
-								);
+				richResponseDiagrams.track(
+					new Promise((resolve) => {
+						const s = document.createElement("script");
+						s.src = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+						s.onload = async () => {
+							window.mermaid.initialize({
+								startOnLoad: false,
+								securityLevel: "loose",
+								...richResponseTheme.mermaidTheme(),
+							});
+							// Render one diagram at a time so a syntax error marks only its own block.
+							let failed = false;
+							for (const el of document.querySelectorAll(".mermaid")) {
+								try {
+									await window.mermaid.run({ nodes: [el] });
+								} catch (e) {
+									failed = true;
+									richResponseDiagrams.fail(el, "Mermaid", e);
+								}
 							}
-						});
-					}
-				};
-				s.onerror = () => console.error("[mermaid] failed to load script from CDN");
-				document.head.appendChild(s);
+							try {
+								await enhanceMermaidDiagrams();
+							} catch (e) {
+								console.error("[mermaid] zoom controls unavailable:", e?.message || e, e);
+							}
+							resolve(failed ? "error" : "ok");
+						};
+						s.onerror = () => {
+							console.error("[mermaid] failed to load script from CDN");
+							resolve("unavailable");
+						};
+						document.head.appendChild(s);
+					}),
+				);
 			}
 		</script>
 
@@ -1269,36 +1301,38 @@
 -->
 		<script>
 			if (document.querySelector(".graphviz")) {
-				const s = document.createElement("script");
-				s.src = "https://cdn.jsdelivr.net/npm/@viz-js/viz@3/lib/viz-standalone.js";
-				s.onload = async () => {
-					try {
-						const viz = await window.Viz.instance();
-						document.querySelectorAll(".graphviz").forEach((el) => {
-							const svg = richResponseTheme.themeGraphvizSvg(viz.renderSVGElement(el.textContent));
-							el.replaceChildren(svg);
-						});
-					} catch (e) {
-						console.error("[graphviz] render failed:", e?.message || e, e);
-						document.querySelectorAll(".graphviz").forEach((el) => {
-							if (!el.dataset.graphvizError) {
-								el.dataset.graphvizError = "1";
-								el.insertAdjacentHTML(
-									"beforebegin",
-									'<div class="callout error"><div class="callout-title">Graphviz render error</div>' +
-										"<code>" +
-										String(e?.message || e).replace(
-											/[<>&]/g,
-											(c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c],
-										) +
-										"</code></div>",
-								);
+				richResponseDiagrams.track(
+					new Promise((resolve) => {
+						const s = document.createElement("script");
+						s.src = "https://cdn.jsdelivr.net/npm/@viz-js/viz@3/lib/viz-standalone.js";
+						s.onload = async () => {
+							let viz;
+							try {
+								viz = await window.Viz.instance();
+							} catch (e) {
+								console.error("[graphviz] renderer unavailable:", e?.message || e, e);
+								return resolve("unavailable");
 							}
-						});
-					}
-				};
-				s.onerror = () => console.error("[graphviz] failed to load script from CDN");
-				document.head.appendChild(s);
+							let failed = false;
+							document.querySelectorAll(".graphviz").forEach((el) => {
+								try {
+									el.replaceChildren(
+										richResponseTheme.themeGraphvizSvg(viz.renderSVGElement(el.textContent)),
+									);
+								} catch (e) {
+									failed = true;
+									richResponseDiagrams.fail(el, "Graphviz", e);
+								}
+							});
+							resolve(failed ? "error" : "ok");
+						};
+						s.onerror = () => {
+							console.error("[graphviz] failed to load script from CDN");
+							resolve("unavailable");
+						};
+						document.head.appendChild(s);
+					}),
+				);
 			}
 		</script>
 

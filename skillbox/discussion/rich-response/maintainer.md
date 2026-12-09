@@ -14,6 +14,19 @@
 - Mermaid and Graphviz viewers have a fullscreen overlay. It locks base-document scrolling, stops pointer/wheel propagation at the overlay boundary, preserves each viewer's inline behavior, and closes by button or Escape.
 - Two placeholders to fill: `{{TITLE}}` (appears twice — `<title>` and `<h1>`) and `{{BODY}}`.
 
+## Diagram render check
+
+`render.sh` publishes through `serve.sh`, which runs `server.py publish --check-diagrams`. When the HTML contains a `<pre>` with class `mermaid` or `graphviz`, publication loads `http://127.0.0.1:8765/documents/<id>` in a headless browser before opening it, and fails with one `<kind> diagram N: <error>` line per broken block. Questionnaires publish without the check.
+
+The template reports the result; `diagram_check.py` only reads it:
+
+- Each renderer passes `richResponseDiagrams.track()` a promise resolving to `ok`, `error` or `unavailable` (CDN or renderer load failure). `<html data-diagrams>` is `pending` until every tracked promise settles after `DOMContentLoaded`, then holds `error`, `unavailable` or `ok`, in that precedence.
+- Mermaid renders one block per `mermaid.run()` call and Graphviz one block per `renderSVGElement()` call, so a failure marks only its own `<pre>` with `data-diagram-error` and an error callout. Zoom controls skip failed Mermaid blocks.
+- `diagram_check.py` picks Google Chrome, then Chromium (macOS app bundles, then `PATH`), and runs `--headless=new --virtual-time-budget --dump-dom` with a throwaway profile. Virtual time pauses while network fetches are pending, so CDN loads finish before the dump. It reads stdout until the closing `</html>` and then terminates the browser, because some Chromium builds keep running after dumping.
+- `pending`, `unavailable`, a missing status, a missing browser or a 60-second timeout raise `Unverified`: publication prints `diagrams unverified: <reason>` and opens the page as usual. Only marked diagram errors fail publication.
+
+Check any published URL directly with `python3 diagram_check.py <url>`; it exits 0 when diagrams render, 1 on failures and 2 when unverified.
+
 ## Why an HTTP server (not `file://`)
 
 Mermaid v10+ internally lazy-loads each diagram type as a separate ES module. Under `file://`, every file has a unique security origin and those cross-origin module fetches are blocked — Mermaid errors out and the diagram never renders. `render.sh` publishes completed HTML through a persistent Python document service on port `8765`, opens the localhost URL, and prints local/LAN URLs and verified Tailscale document/bookmark URLs. The service is detached into a new process session so command runners may clean up their own process group without terminating it.
@@ -34,7 +47,7 @@ Each render creates `/tmp/rich-response-server/questionnaires/<random-id>/`, con
 
 Server protocol version 4 requires an explicit `server.py restart` when another version is running. Health, PID-file and process-command checks identify the owned process. The launcher binds before updating the PID file, so a losing startup cannot replace the active PID record. State survives restart.
 
-Run `python3 -B -m unittest discover -s skillbox/harness/rich-response -p 'test_*.py' -v` from the repository root for focused parser/serializer, URL receipt and bookmark-page regressions; the Vitest wrapper also includes them in the normal suite. Verify transport and browser behavior with a synthetic questionnaire before sharing a fresh unanswered demo.
+Run `python3 -B -m unittest discover -s skillbox/discussion/rich-response -p 'test_*.py' -v` from the repository root for focused parser/serializer, URL receipt, bookmark-page and diagram-status regressions; the Vitest wrapper also includes them in the normal suite. Verify transport and browser behavior with a synthetic questionnaire before sharing a fresh unanswered demo.
 
 ## Tailscale receipts
 

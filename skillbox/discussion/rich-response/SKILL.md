@@ -48,10 +48,15 @@ RENDER_CMD "<title>" < /tmp/rich-response-body.html
 
 - Title is HTML-escaped automatically; body is injected as-is.
 - Output path is derived from the title (`/tmp/rich-<slug>.html`). Reusing the same title updates the same rendered file and URLs. To override, pass it as the second arg: `RENDER_CMD "<title>" /tmp/custom.html < /tmp/rich-response-body.html`.
-- The renderer validates and publishes the document, then prints its output path on stdout. Validation and publication messages go to stderr.
+- The renderer validates and publishes the document, checks that its diagrams render, opens it, then prints its output path on stdout. Validation, publication and diagram messages go to stderr.
 - Published documents are readable on the local network and, when verified, Tailscale. Use a trusted LAN or tailnet.
 
-After it returns, present every reported document URL as a clickable link, copy these exact URLs from the output. If Tailscale is unavailable, report the reason alongside the local/LAN links. Keep the reply short — the doc IS the answer.
+When the body contains Mermaid or Graphviz, the renderer loads the published page in headless Google Chrome, falling back to Chromium, before opening it:
+
+- **Diagram failure:** it exits 1 without opening the page and lists each broken block as `mermaid diagram N: <error>` or `graphviz diagram N: <error>`, where N counts that kind's `<pre>` blocks in document order. Fix every listed block in `/tmp/rich-response-body.html` and rerun the same command; the URLs stay the same.
+- **`diagrams unverified: <reason>`:** no browser was found, the CDN was unreachable or rendering did not finish. The document is published and opened anyway. Tell the user its diagrams were not checked.
+
+After the renderer exits 0, present every reported document URL as a clickable link, copy these exact URLs from the output. If Tailscale is unavailable, report the reason alongside the local/LAN links. Keep the reply short — the doc IS the answer.
 
 ## Authoring reference
 

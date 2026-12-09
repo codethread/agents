@@ -25,6 +25,8 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import diagram_check
+
 
 HOST = "0.0.0.0"
 PORT = 8765
@@ -352,7 +354,24 @@ def slug_for(path: Path) -> str:
     return f"{stem[:70].rstrip('-')}-{digest}"
 
 
-def publish(path_value: str, open_browser: bool = True) -> dict:
+def verify_diagrams(source: str, url: str) -> None:
+    """Fail when a published diagram does not render; warn when it cannot be checked."""
+    if not diagram_check.has_diagrams(source):
+        return
+    try:
+        failures = diagram_check.check(url)
+    except diagram_check.Unverified as reason:
+        print(f"diagrams unverified: {reason}", file=sys.stderr)
+        return
+    if failures:
+        raise RuntimeError(
+            "diagram render failed (published but not opened):\n  " + "\n  ".join(failures)
+            + "\nfix each listed diagram in the body source and re-render"
+        )
+    print("diagrams rendered", file=sys.stderr)
+
+
+def publish(path_value: str, open_browser: bool = True, check_diagrams: bool = False) -> dict:
     path = Path(path_value).resolve()
     if not path.is_file():
         raise RuntimeError(f"file does not exist: {path}")
@@ -370,8 +389,6 @@ def publish(path_value: str, open_browser: bool = True) -> dict:
 
     local_url = result["localUrl"]
     lan_url = result["lanUrl"]
-    if open_browser:
-        subprocess.run(["open", local_url], check=False)
     print(f"serving locally: {local_url}", file=sys.stderr)
     print(f"serving on LAN: {lan_url}", file=sys.stderr)
     if result["tailscaleUrl"]:
@@ -379,6 +396,10 @@ def publish(path_value: str, open_browser: bool = True) -> dict:
         print(f"bookmark on Tailscale: {result['tailscaleHomeUrl']}", file=sys.stderr)
     else:
         print(f"Tailscale unavailable: {result['tailscaleUnavailableReason']}", file=sys.stderr)
+    if check_diagrams:
+        verify_diagrams(path.read_text(encoding="utf-8"), f"http://127.0.0.1:{PORT}/documents/{document_id}")
+    if open_browser:
+        subprocess.run(["open", local_url], check=False)
     return {key: value for key, value in result.items() if key != "id"}
 
 
@@ -425,6 +446,10 @@ def main() -> None:
     subparsers.add_parser("restart", help="restart the identified rich-response service, preserving documents and answers")
     publish_parser = subparsers.add_parser("publish")
     publish_parser.add_argument("file")
+    publish_parser.add_argument(
+        "--check-diagrams", action="store_true",
+        help="render Mermaid/Graphviz in headless Chrome or Chromium; fail before opening when a diagram breaks",
+    )
     args = parser.parse_args()
 
     if args.command == "run":
@@ -432,7 +457,7 @@ def main() -> None:
     elif args.command == "restart":
         restart_server()
     else:
-        publish(args.file)
+        publish(args.file, check_diagrams=args.check_diagrams)
 
 
 if __name__ == "__main__":

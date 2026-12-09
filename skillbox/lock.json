@@ -142,7 +142,7 @@
           "path": "skillbox/discussion/rich-response"
         }
       ],
-      "sourceHash": "6e08c8242b93700d63c1399a937c4353596486f73ff46c6f8928de6e051f051d"
+      "sourceHash": "9880274b6cfa57a785562fdb1e2bb6292f354a0268ad5aa95a957a1e74f3f922"
     },
     "harness": {
       "members": [
@@ -229,7 +229,7 @@
           "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
         }
       ],
-      "sourceHash": "76accf76e503fff2aeb34a8d09be4d1ab9f6958a83b71983914e10e0799f14fc"
+      "sourceHash": "b33a51432d6fba6319afcd85dd54fd20aac1ab59d8f1c177470b0b0ebbb52bdb"
     }
   },
   "installed": {
@@ -291,7 +291,7 @@
     "rich-response": {
       "bundle": "discussion",
       "directory": "rich-response",
-      "hash": "c9b8eb189a8d63a2ab9f42ba3e122d185270a3a46e732d55623cb79cc18157c1"
+      "hash": "c3bbfeda03d50da7cdb1a7a855ef960d2441a8617fdef5956d3f6012ab617d50"
     },
     "agent-browser": {
       "bundle": "harness",
@@ -336,7 +336,7 @@
     "mermaid": {
       "bundle": "writing",
       "directory": "mermaid",
-      "hash": "64c511a4b2935ddc4d4f560eea15a5d0badd985d7c99e6d2090b304716704020"
+      "hash": "e60faa96b0b2c9ac9ffddcd5cca2098a8ff1bb90e593187a54e3cccdba14b0a2"
     },
     "writing-for-agents": {
       "bundle": "writing",

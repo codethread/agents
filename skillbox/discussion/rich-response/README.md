@@ -11,6 +11,13 @@ Supports:
 - Code snippets and diffs
 - Local, LAN and detected Tailscale links, with a stable bookmark for recent documents
 - Live questionnaires with deliberate choices, optional notes and atomic Markdown answer files
+- Diagram render checks before a document opens
+
+## Diagram checks
+
+When a document contains Mermaid or Graphviz, rendering loads the published page in headless Google Chrome, or Chromium when Chrome is not installed, before opening it. A diagram that fails to render stops the render with its error, so the agent fixes it before you see the page. In the page itself, each broken diagram shows its own error callout while the others render normally.
+
+The check needs no packages. Without Chrome or Chromium, or when the diagram CDN is unreachable, the agent reports that diagrams were not checked and the document opens as usual.
 
 ## Live questionnaires
 
