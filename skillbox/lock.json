@@ -340,6 +340,16 @@
       "directory": "github",
       "hash": "c8d5b6537bc7b446a6a020f6c22c72ba3ae7ea4f133f0375f6199b4032694307"
     },
+    "ssj": {
+      "bundle": "ssj",
+      "directory": "ssj",
+      "hash": "4b1f0575537b23fc841be96687e11d44ec290afb221d93e2718035e726693369"
+    },
+    "ssj-mode": {
+      "bundle": "ssj",
+      "directory": "ssj-mode",
+      "hash": "eba917102a665df7384ef1662adfe81d54d71d1151cb30d42ece8eecce350929"
+    },
     "agent-clis": {
       "bundle": "writing",
       "directory": "agent-clis",

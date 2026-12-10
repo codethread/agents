@@ -22,5 +22,5 @@
 			"pick": ["writing-for-agents"]
 		}
 	],
-	"install": ["coding", "discussion", "dev", "harness", "projects", "writing"]
+	"install": ["coding", "discussion", "dev", "harness", "projects", "ssj", "writing"]
 }
