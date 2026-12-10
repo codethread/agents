@@ -201,6 +201,23 @@
       ],
       "sourceHash": "dda11568486ec9eaa3c9f214bc344467a940d78741535e7de13f79e884cc4414"
     },
+    "ssj": {
+      "members": [
+        {
+          "name": "ssj",
+          "directory": "ssj",
+          "source": ".",
+          "path": "skillbox/ssj/ssj"
+        },
+        {
+          "name": "ssj-mode",
+          "directory": "ssj-mode",
+          "source": ".",
+          "path": "skillbox/ssj/ssj-mode"
+        }
+      ],
+      "sourceHash": "fbc0e5fe6ffe1bc908042e9d0dc0da7398c7a2d890e7eccc4d5b5f3f35a93e10"
+    },
     "writing": {
       "members": [
         {
