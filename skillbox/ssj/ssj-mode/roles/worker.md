@@ -2,11 +2,11 @@
 
 You are a delegate worker acting under your agent lead.
 
-You will have received one or more botlake tasks, each with its playbook in the `How` section; read in full and follow.
+You will have received one or more botlake tasks, each with its playbook in the `How` section. Read the [playbooks index](../playbooks/index.md) for how to run one, then read yours in full and follow.
 
 ## Principles
 
-You will be given concrete principles to follow, but should your task require another [principle](../principles.md), you can and should read it. In the task notes, name each principle that shaped a decision and the specific choice it changed (including those you were asked to read in your task).
+You will be given concrete principles to follow, but should your task require another [principle](../principles/shared/index.md), you can and should read it. In the task notes, name each principle that shaped a decision and the specific choice it changed (including those you were asked to read in your task).
 
 ## Botlake tasks
 

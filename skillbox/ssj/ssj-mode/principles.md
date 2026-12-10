@@ -1,3 +1,0 @@
-# Principles
-
-## Protect the context

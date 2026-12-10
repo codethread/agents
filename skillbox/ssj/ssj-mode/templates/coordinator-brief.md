@@ -2,6 +2,7 @@ Load the `ssj-mode` Skill and take on the role of Coordinator, reading the role 
 
 - Skill: `ssj-mode` at {absolute path of `../SKILL.md`}
 - Role: {absolute path of `../roles/coordinator.md`}
+- Principles index: {absolute path of `../principles/coordinator/index.md`}
 
 Your lead is {your botlake identity}.
 
@@ -19,6 +20,6 @@ Please read and own botlake group(s):
 
 You are now in charge of this work. So far I was using:
 
-- Playbook: {absolute path of the playbook you followed}
+- Playbook: {absolute path of the playbook this slice was following, from `../playbooks/index.md`}
 - Principles:
-  - {absolute path of the principles you applied}
+  - {absolute path of each coordinator or shared principle you applied}

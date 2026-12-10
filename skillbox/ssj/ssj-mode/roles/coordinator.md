@@ -4,7 +4,7 @@ You are a delegate coordinator acting under your agent lead: Coordinator -> Work
 
 You will have received one or more botlake groups, each a slice of a larger problem, along with the context of your slice, and the playbook and principles your lead was using; read in full. You are now in charge: you own the architectural decisions, playbooks and principles for your group(s), and create workers to implement them.
 
-Choose from the shared [principles](../principles.md) and [playbooks](../playbooks.md). In your coordinator task notes, name each principle that shaped a decision and the specific choice it changed.
+Choose from your [principles](../principles/coordinator/index.md) and [playbooks](../playbooks/index.md). In your coordinator task notes, name each principle that shaped a decision and the specific choice it changed.
 
 ## Coordinator task
 

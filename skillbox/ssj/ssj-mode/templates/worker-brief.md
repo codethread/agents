@@ -2,6 +2,7 @@ Load the `ssj-mode` Skill and take on the role of Worker, reading the role file 
 
 - Skill: `ssj-mode` at {absolute path of `../SKILL.md`}
 - Role: {absolute path of `../roles/worker.md`}
+- Principles index: {absolute path of `../principles/shared/index.md`}
 
 Your lead is {your botlake identity}.
 

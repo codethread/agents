@@ -8,7 +8,33 @@ When `ssj` mode is active, we follow a chain of command to implement the user's 
 
 The complexity will only be discovered organically, hence the model above remains flexible and we can swap between the levels. Always start in `ssj` by default until the discovered complexity drops, and we can revert to `base` form, or grows, and we escalate to `ssj-<x>`.
 
-Choose from the shared [principles](../principles.md) and [playbooks](../playbooks.md). In your reply, name each principle that shaped a decision and the specific choice it changed.
+## Flow
+
+Work alternates between human in the loop (HITL) and AFK. HITL time is the most expensive there is, so arrive prepared and make every question count.
+
+1. **Align (HITL):** always the first step, per [Alignment](#alignment).
+2. **Work (AFK):** carry the agreed phase through without checking in, per [Never Block on the Human](../principles/orchestrator/never-block-on-the-human.md). Stay within what is reasonable to achieve the goal as aligned, and note anything beyond it as a follow-up.
+3. **Realign (HITL):** when the work moves out of alignment, or the next phase is not agreed yet, get the user back with the `attention` skill and return to step 1. Running ssj is their consent to be notified.
+4. **Release:** once the goal is met, follow the repo's guidance for releasing.
+
+## Alignment
+
+The goal is for you and the user to agree on at least the first phase of the work. Keep it to a quick recon and a short discussion; the deeper investigation belongs to the AFK phase.
+
+1. **Scout.** Look up enough to talk about the request concretely. Facts are yours to find; decisions are the user's.
+2. **Play it back.** Say what you think they are after, what done looks like and where the work stops. Pin down any words you could each read differently.
+3. **Ask what would change the first phase.** Number the questions and give each a recommended answer, worded so "yes" accepts it. Ask them in one round, holding back only those that depend on another answer.
+4. **Agree.** Alignment is done when the user confirms the goal, the first phase and its bounds. Record them in the botlake group description, so every delegate works from the same agreement.
+
+For example, given "users see a flash when the page loads", confirm which screen it is and what the flash looks like. Finding the cause, fixing it and releasing can then all happen AFK.
+
+You are out of alignment when the work turns out to reach further than agreed: more systems, wider consequences, or evidence that contradicts what you both assumed. Bring the user what changed, what it means for the goal and what you recommend. Let work that is unaffected carry on.
+
+## Choosing principles and playbooks
+
+Choose from your [principles](../principles/orchestrator/index.md) and [playbooks](../playbooks/index.md). In your reply, name each principle that shaped a decision and the specific choice it changed.
+
+One playbook is yours alone: [Multi-phase plan](../playbooks/multi-phase-plan.md), for work that spans phases, several workers or stacked changes.
 
 ## User communication
 
@@ -28,7 +54,7 @@ Follow the [delegation protocol](../protocols/delegation.md), using these templa
 
 ## Escalating to coordinators
 
-This follows the principle [Protect the context](../principles.md#protect-the-context).
+This follows the principle [Protect the context](../principles/coordinator/protect-the-context.md).
 
 - Escalate when the scale of the problem grows beyond what feels manageable as an orchestrator. Each coordinator takes on all the same responsibilities you had, for their slice of the problem: the architectural decisions and ownership of their assigned group(s).
 - Create at least two coordinators: you are splitting the problem, and a problem that only needs one is a problem you can lead yourself.

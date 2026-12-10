@@ -10,7 +10,7 @@
 
 - Playbook: {absolute path of relevant playbook}
 - Principles:
-  - {absolute path of relevant principles}
+  - {absolute path of each relevant shared principle}
 - Skills:
   - {relevant skills that might help}
 
