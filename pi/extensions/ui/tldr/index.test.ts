@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { calls, createTestSession, says, type TestSession, when } from "@gaodes/pi-test-harness";
+import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import tldrExtension from "./index.js";
 const TLDR_MODEL = {
 	provider: "openai",
@@ -18,6 +19,7 @@ afterEach(() => {
 });
 
 async function createTldrSession(options?: {
+	mode?: ExtensionContext["mode"] | "sdk";
 	availableModels?: Array<{ provider: string; id: string; reasoning?: boolean }>;
 	authResult?: { ok: boolean; apiKey?: string; headers?: Record<string, string>; error?: string };
 	mockTools?: Record<string, string | ((params: Record<string, unknown>) => string)>;
@@ -26,6 +28,9 @@ async function createTldrSession(options?: {
 		extensionFactories: [tldrExtension],
 		mockTools: options?.mockTools,
 	});
+
+	const mode = options?.mode ?? "tui";
+	if (mode !== "sdk") await t.session.bindExtensions({ mode });
 
 	const agent = (t.session as any).agent;
 	if (typeof agent.setTools !== "function") {
@@ -60,6 +65,26 @@ function getNotifyMessages(session: TestSession): string[] {
 }
 
 describe("tldr extension harness integration", () => {
+	it.each(["sdk", "print", "json", "rpc"] as const)(
+		"skips /tldr and --debug-tldr outside the TUI (%s)",
+		async (mode) => {
+			const session = await createTldrSession({ mode });
+			await session.run(when("Hello", [says("Hi there.")]));
+			const getModels = vi.spyOn(session.session.modelRuntime, "getAvailableSnapshot");
+			const exit = vi.spyOn(process, "exit").mockImplementation(() => {
+				throw new Error("Unexpected process exit");
+			});
+
+			await session.session.prompt("/tldr");
+			session.session.extensionRunner.setFlagValue("debug-tldr", true);
+			await session.session.bindExtensions({});
+
+			expect(getModels).not.toHaveBeenCalled();
+			expect(completeSpy).not.toHaveBeenCalled();
+			expect(exit).not.toHaveBeenCalled();
+		},
+	);
+
 	it("summarizes the current session via /tldr without adding the summary back into agent context", async () => {
 		completeSpy.mockResolvedValue({
 			role: "assistant",

@@ -2,7 +2,9 @@
 
 > Name the Rex tab or tmux window from the first user message and mark settled agents.
 
-After the session’s first user message, this extension spawns a small child `pi` process to generate a terse 1–4 word request label, converts it to kebab-case, and applies it to the terminal:
+This extension runs only in Pi's interactive TUI. Print, JSON, RPC, and SDK runs do not generate or change titles.
+
+After the session’s first user message, the extension spawns a small child `pi` process to generate a terse 1–4 word request label, converts it to kebab-case, and applies it to the terminal:
 
 - **Rex:** renames the **tab**, not the session or pane. Requires the `rex` CLI and the `REX_SESSION` / `REX_BLOCK` environment variables supplied by Rex. The containing tab is captured at session start, so switching tabs while generation runs does not redirect the rename.
 - **tmux:** renames the window captured at session start. When tmux runs inside Rex, only the tmux window is renamed.
