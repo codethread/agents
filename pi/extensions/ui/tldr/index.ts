@@ -27,20 +27,6 @@ function getErrorMessage(error: unknown): string {
 	return error instanceof Error ? error.message : String(error);
 }
 
-function notify(
-	ctx: ExtensionContext,
-	message: string,
-	level: "info" | "warning" | "error" = "info",
-) {
-	if (ctx.hasUI) {
-		ctx.ui.notify(message, level);
-		return;
-	}
-
-	const stream = level === "error" ? process.stderr : process.stdout;
-	stream.write(`${message}\n`);
-}
-
 function formatDebugNotes(notes: readonly string[], maxItems = 3): string {
 	if (notes.length === 0) return "";
 	const head = notes.slice(0, maxItems).join(" | ");
@@ -50,25 +36,20 @@ function formatDebugNotes(notes: readonly string[], maxItems = 3): string {
 async function summarizeTranscript(
 	ctx: ExtensionContext,
 	transcript: string,
-	options: { log?: boolean } = {},
 ): Promise<{ summary: string; model: Model<any> } | undefined> {
-	const log = options.log !== false;
 	const available = await ctx.modelRegistry.getAvailable();
 	const preferred = pickTldrModel(available);
 	if (!preferred) {
-		if (log) notify(ctx, "TL;DR: no configured summary model available; skipping", "warning");
+		ctx.ui.notify("TL;DR: no configured summary model available; skipping", "warning");
 		return undefined;
 	}
 	const { model, thinkingLevel } = preferred;
-	if (log) {
-		const thinkingSuffix = thinkingLevel ? `:${thinkingLevel}` : "";
-		notify(ctx, `TL;DR: using ${formatModelRef(model)}${thinkingSuffix}`);
-	}
+	const thinkingSuffix = thinkingLevel ? `:${thinkingLevel}` : "";
+	ctx.ui.notify(`TL;DR: using ${formatModelRef(model)}${thinkingSuffix}`);
 
 	const auth = await ctx.modelRegistry.getApiKeyAndHeaders(model);
 	if (!auth.ok || !auth.apiKey) {
-		if (log)
-			notify(ctx, `TL;DR: auth unavailable for ${formatModelRef(model)}; skipping`, "warning");
+		ctx.ui.notify(`TL;DR: auth unavailable for ${formatModelRef(model)}; skipping`, "warning");
 		return undefined;
 	}
 
@@ -99,17 +80,18 @@ async function summarizeTranscript(
 		if (parsedSummary.debug.length > 0) {
 			debugParts.push(`parse=${formatDebugNotes(parsedSummary.debug)}`);
 		}
-		if (log) {
-			const suffix = debugParts.length > 0 ? ` (${debugParts.join(" ; ")})` : "";
-			notify(ctx, `TL;DR: ${formatModelRef(model)} returned no summary text${suffix}`, "warning");
-		}
+		const suffix = debugParts.length > 0 ? ` (${debugParts.join(" ; ")})` : "";
+		ctx.ui.notify(`TL;DR: ${formatModelRef(model)} returned no summary text${suffix}`, "warning");
 		return undefined;
 	}
 
-	if (log && parsedSummary.debug.length > 0) {
-		notify(ctx, `TL;DR: response parse notes: ${formatDebugNotes(parsedSummary.debug)}`, "warning");
+	if (parsedSummary.debug.length > 0) {
+		ctx.ui.notify(
+			`TL;DR: response parse notes: ${formatDebugNotes(parsedSummary.debug)}`,
+			"warning",
+		);
 	}
-	if (log) notify(ctx, "TL;DR ready");
+	ctx.ui.notify("TL;DR ready");
 	return { summary: parsedSummary.summary, model };
 }
 
@@ -119,8 +101,7 @@ async function generateTldr(ctx: ExtensionContext): Promise<TldrResult | undefin
 		onDebug: (message) => transcriptParseNotes.push(message),
 	});
 	if (transcriptParseNotes.length > 0) {
-		notify(
-			ctx,
+		ctx.ui.notify(
 			`TL;DR: transcript parse notes: ${formatDebugNotes(transcriptParseNotes)}`,
 			"warning",
 		);
@@ -128,7 +109,7 @@ async function generateTldr(ctx: ExtensionContext): Promise<TldrResult | undefin
 	if (!transcript) {
 		throw new Error("No user/assistant text found in the current session.");
 	}
-	notify(ctx, "TL;DR: extracted session transcript");
+	ctx.ui.notify("TL;DR: extracted session transcript");
 
 	const summaryResult = await summarizeTranscript(ctx, transcript);
 	if (!summaryResult) {
@@ -181,7 +162,7 @@ async function runDebugFlags(
 
 export default function tldrExtension(pi: ExtensionAPI) {
 	pi.registerFlag("debug-tldr", {
-		description: "Print the current session TL;DR and exit",
+		description: "Print the current session TL;DR and exit (interactive TUI only)",
 		type: "boolean",
 		default: false,
 	});
@@ -195,16 +176,13 @@ export default function tldrExtension(pi: ExtensionAPI) {
 	pi.registerCommand("tldr", {
 		description: "Generate a user-only summary of the current session",
 		handler: async (_args, ctx) => {
+			if (ctx.mode !== "tui") return;
 			await ctx.waitForIdle();
-			notify(ctx, "Generating TL;DR...");
+			ctx.ui.notify("Generating TL;DR...");
 
 			try {
 				const result = await generateTldr(ctx);
 				if (!result) return;
-				if (!ctx.hasUI) {
-					process.stdout.write(`${result.summary}\n`);
-					return;
-				}
 				await showDebugMessage(ctx, {
 					headingText: "TL;DR",
 					subheadingText: `using ${formatModelRef(result.model)}`,
@@ -214,13 +192,13 @@ export default function tldrExtension(pi: ExtensionAPI) {
 					},
 				});
 			} catch (error) {
-				notify(ctx, getErrorMessage(error), "error");
+				ctx.ui.notify(getErrorMessage(error), "error");
 			}
 		},
 	});
 
 	pi.on("session_start", async (_event, ctx) => {
-		const printSummary = pi.getFlag("debug-tldr") === true;
+		const printSummary = ctx.mode === "tui" && pi.getFlag("debug-tldr") === true;
 		const printTranscript = pi.getFlag("debug-tldr-transcript") === true;
 		if (!printSummary && !printTranscript) return;
 

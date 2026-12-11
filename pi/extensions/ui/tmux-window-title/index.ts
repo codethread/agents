@@ -41,20 +41,6 @@ function getErrorMessage(error: unknown): string {
 	return error instanceof Error ? error.message : String(error);
 }
 
-function notify(
-	ctx: ExtensionContext,
-	message: string,
-	level: "info" | "warning" | "error" = "info",
-) {
-	if (ctx.hasUI) {
-		ctx.ui.notify(message, level);
-		return;
-	}
-
-	const stream = level === "error" ? process.stderr : process.stdout;
-	stream.write(`${message}\n`);
-}
-
 function extractAssistantText(message: Message): string {
 	if (message.role !== "assistant") return "";
 	return message.content
@@ -278,7 +264,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 
 	async function debugLog(ctx: ExtensionContext, message: string) {
 		if (pi.getFlag("debug-tmux-title") !== true) return;
-		notify(ctx, `tmux-window-title: ${message}`);
+		ctx.ui.notify(`tmux-window-title: ${message}`);
 	}
 
 	function refreshTitle(ctx: ExtensionContext): Promise<void> {
@@ -290,8 +276,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 				await debugLog(ctx, `applied ${JSON.stringify(title)} settled=${settled}`);
 			})
 			.catch((error) => {
-				notify(
-					ctx,
+				ctx.ui.notify(
 					`tmux-window-title: failed to update title: ${getErrorMessage(error)}`,
 					"warning",
 				);
@@ -304,7 +289,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 		const preferred = pickWindowTitleModel(available);
 		if (!preferred) {
 			state = "skipped";
-			notify(ctx, "tmux-window-title: no configured small model available; skipping", "warning");
+			ctx.ui.notify("tmux-window-title: no configured small model available; skipping", "warning");
 			await debugLog(ctx, "no configured small model available; skipping");
 			return;
 		}
@@ -312,8 +297,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 		const auth = await ctx.modelRegistry.getApiKeyAndHeaders(preferred.model);
 		if (!auth.ok || !auth.apiKey) {
 			state = "skipped";
-			notify(
-				ctx,
+			ctx.ui.notify(
 				`tmux-window-title: auth unavailable for ${formatModelRef(preferred.model)}; skipping`,
 				"warning",
 			);
@@ -333,7 +317,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 
 		if (result.exitCode !== 0) {
 			state = "skipped";
-			notify(ctx, "tmux-window-title: child pi title generator failed; skipping", "warning");
+			ctx.ui.notify("tmux-window-title: child pi title generator failed; skipping", "warning");
 			await debugLog(
 				ctx,
 				`child pi failed with exit=${result.exitCode}${result.stderr ? ` stderr=${result.stderr}` : ""}`,
@@ -365,18 +349,20 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 		state = "running";
 		void generateAndApplyTitle(ctx, firstUserMessage).catch(async (error) => {
 			state = "skipped";
-			notify(ctx, `tmux-window-title: ${getErrorMessage(error)}`, "warning");
+			ctx.ui.notify(`tmux-window-title: ${getErrorMessage(error)}`, "warning");
 			await debugLog(ctx, `failed: ${getErrorMessage(error)}`);
 		});
 	}
 
 	pi.registerFlag("debug-tmux-title", {
-		description: "Print terminal tab-title generation and settled-marker updates",
+		description:
+			"Show terminal tab-title generation and settled-marker updates (interactive TUI only)",
 		type: "boolean",
 		default: false,
 	});
 
 	pi.on("session_start", async (_event, ctx) => {
+		if (ctx.mode !== "tui") return;
 		state = "idle";
 		settled = false;
 		activeChild = null;
@@ -387,8 +373,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 			titleTarget = await captureTitleTarget(pi, process.env);
 			await debugLog(ctx, `captured title target ${JSON.stringify(titleTarget)}`);
 		} catch (error) {
-			notify(
-				ctx,
+			ctx.ui.notify(
 				`tmux-window-title: failed to capture title target: ${getErrorMessage(error)}`,
 				"warning",
 			);
@@ -405,6 +390,7 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 	});
 
 	pi.on("message_end", async (event, ctx) => {
+		if (ctx.mode !== "tui") return;
 		if (event.message.role !== "user") return;
 		// Pi emits message_end before persisting the message into the session branch.
 		maybeQueueTitleGeneration(ctx, [
@@ -414,17 +400,20 @@ export default function tmuxWindowTitleExtension(pi: ExtensionAPI) {
 	});
 
 	pi.on("agent_start", async (_event, ctx) => {
+		if (ctx.mode !== "tui") return;
 		if (!settled) return;
 		settled = false;
 		await refreshTitle(ctx);
 	});
 
 	pi.on("agent_settled", async (_event, ctx) => {
+		if (ctx.mode !== "tui") return;
 		settled = true;
 		await refreshTitle(ctx);
 	});
 
 	pi.on("session_shutdown", async (_event, ctx) => {
+		if (ctx.mode !== "tui") return;
 		if (activeChild && !activeChild.killed) activeChild.kill("SIGTERM");
 		if (settled) {
 			settled = false;

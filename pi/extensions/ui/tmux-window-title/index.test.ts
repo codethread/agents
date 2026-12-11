@@ -1,6 +1,7 @@
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import tmuxWindowTitleExtension from "./index.js";
 
 const spawnMock = vi.hoisted(() => vi.fn());
@@ -42,6 +43,7 @@ function setupExtension(title: string | null = "fix-tests", inTmux = true, inRex
 		: [];
 	const ctx = {
 		cwd: process.cwd(),
+		mode: "tui" as ExtensionContext["mode"],
 		hasUI: true,
 		ui: { setTitle: vi.fn(), notify: vi.fn() },
 		sessionManager: { getBranch: () => branch },
@@ -70,6 +72,29 @@ function setupExtension(title: string | null = "fix-tests", inTmux = true, inRex
 }
 
 describe("tmux settled marker", () => {
+	it.each(["print", "json", "rpc"] as const)(
+		"skips title generation and window updates outside the TUI (%s)",
+		async (mode) => {
+			const { emit, titles, exec, ctx, branch, appendEntry } = setupExtension(null);
+			ctx.mode = mode;
+			ctx.hasUI = mode === "rpc";
+			const message = { role: "user", content: "Fix tests" };
+			branch.push({ type: "message", message });
+
+			await emit("session_start");
+			await emit("message_end", { type: "message_end", message });
+			await emit("agent_settled");
+			await emit("agent_start");
+			await emit("session_shutdown");
+
+			expect(ctx.modelRegistry.getAvailable).not.toHaveBeenCalled();
+			expect(spawnMock).not.toHaveBeenCalled();
+			expect(exec).not.toHaveBeenCalled();
+			expect(titles()).toEqual([]);
+			expect(appendEntry).not.toHaveBeenCalled();
+		},
+	);
+
 	it("marks only final settlement, clears on the next run, and never persists the marker", async () => {
 		const { emit, titles, exec, appendEntry } = setupExtension();
 		await emit("session_start");
