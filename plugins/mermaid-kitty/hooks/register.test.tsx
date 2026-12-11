@@ -50,3 +50,20 @@ test("a render failure falls back to the source", async ($, on) => {
 	expect((await ui.find({ type: "Text" }))?.text).toBe("engine source");
 	await ui.unmount();
 });
+
+test("a missing browser warns once with the install command and falls back", async ($, on) => {
+	const toasts: string[] = [];
+	on("ui.toast", (_, e, next) => (toasts.push(e.text), next(e)));
+	on("ui.render", ($, e) => {
+		const { Text } = $.ui.resolve(e);
+		return <Text>engine source</Text>;
+	});
+	on("process.run", () => ran("", 3));
+	for (const source of ["graph LR\nA-->B", "graph TD\nA-->B"]) {
+		const ui = await $.ui.mount(site(source));
+		expect((await ui.find({ type: "Text" }))?.text).toBe("engine source");
+		await ui.unmount();
+	}
+	expect(toasts).toHaveLength(1);
+	expect(toasts[0]).toContain("bunx puppeteer browsers install chrome-headless-shell");
+});
