@@ -15,9 +15,7 @@ export interface PromptHistoryRecord {
 }
 
 export type PromptHistoryScope =
-	| { type: "cwd"; cwd: string }
-	| { type: "repo"; repoRoot: string }
-	| { type: "global" };
+	{ type: "cwd"; cwd: string } | { type: "repo"; repoRoot: string } | { type: "global" };
 
 export function getPromptHistoryCachePath(env: NodeJS.ProcessEnv = process.env): string {
 	const xdgCacheHome = env.XDG_CACHE_HOME?.trim();

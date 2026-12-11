@@ -4,8 +4,7 @@ import os from "node:os";
 import path from "node:path";
 
 export type ExternalEditorOpenResult =
-	| { ok: true }
-	| { ok: false; level: "warning" | "error"; message: string };
+	{ ok: true } | { ok: false; level: "warning" | "error"; message: string };
 
 type EditorCommand = { command: string; source: "VISUAL" | "EDITOR" };
 
