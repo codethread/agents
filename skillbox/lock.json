@@ -92,7 +92,7 @@
           "path": "skillbox/coding/robustness"
         }
       ],
-      "sourceHash": "85364e02d1b09562dda0f87bac4356894eef4026b5bbc84e58d9b885a274d234"
+      "sourceHash": "5f552ed92305d2605b303cad2d70185736767427b08d801efa38dc148a553138"
     },
     "dev": {
       "members": [
@@ -259,7 +259,7 @@
     "declutter": {
       "bundle": "coding",
       "directory": "declutter",
-      "hash": "0cf3e5595ec948e918301112030b8d55d708a60e93701056f6e222063b156307"
+      "hash": "8a369959f039725c9a5695e7bb1f4f1fd3e27da2d510a8064dd9a6b77c323261"
     },
     "git-commit": {
       "bundle": "coding",
