@@ -1,14 +1,26 @@
 ## What
 
-{high level of what is being built; use the criteria of the botlake task to capture the definition of done}
+{the concrete change in a sentence or two; use the criteria of the botlake task to capture the definition of done}
 
 ## Why
 
 {botlake tasks show the parent group's context, so do not repeat it; only add the bounded 'why' of this task within its context}
 
+## Design
+
+{the design you settled while running your playbook; the worker builds to it. Implementation tasks only}
+
+- Shape: {the data shape and the structure that organizes it, with the types and signatures callers see; or "no new shape"}
+- Files:
+  - Edit `{path}`
+  - Create `{path}`
+  - Delete `{path}`
+- Build:
+  - {one change: the symbol and the file}
+
 ## How
 
-- Playbook: {absolute path of relevant playbook}
+- Playbook [only when handing over a whole Investigation or Prototype]: {absolute path of the playbook}
 - Principles:
   - {absolute path of each relevant shared principle}
 - Skills:

@@ -4,7 +4,8 @@ When `ssj` mode is active, we follow a chain of command to implement the user's 
 
 - Simple (`base`): Orchestrator = Worker
 - [default] Complex (`ssj`): Orchestrator -> Worker(s)
-- Large complex nested problem (`ssj-<x>`): Orchestrator -> Coordinator(s) -> Worker(s)
+- Large complex nested problem (`ssj-<x>`, up to `ssj-3`): Orchestrator -> Coordinator(s) -> Worker(s)
+- Beyond `ssj-3`: the [Multi-phase plan](../playbooks/multi-phase-plan.md) cuts a first phase that fits
 
 The complexity will only be discovered organically, hence the model above remains flexible and we can swap between the levels. Always start in `ssj` by default until the discovered complexity drops, and we can revert to `base` form, or grows, and we escalate to `ssj-<x>`.
 
@@ -21,7 +22,7 @@ Work alternates between human in the loop (HITL) and AFK. HITL time is the most 
 
 The goal is for you and the user to agree on at least the first phase of the work. Keep it to a quick recon and a short discussion; the deeper investigation belongs to the AFK phase.
 
-1. **Scout.** Look up enough to talk about the request concretely. Facts are yours to find; decisions are the user's.
+1. **Scout.** Look up enough to talk about the request concretely. Facts are yours to find; decisions on goal, scope and preference are the user's.
 2. **Play it back.** Say what you think they are after, what done looks like and where the work stops. Pin down any words you could each read differently.
 3. **Ask what would change the first phase.** Number the questions and give each a recommended answer, worded so "yes" accepts it. Ask them in one round, holding back only those that depend on another answer.
 4. **Agree.** Alignment is done when the user confirms the goal, the first phase and its bounds. Record them in the botlake group description, so every delegate works from the same agreement.
@@ -32,9 +33,9 @@ You are out of alignment when the work turns out to reach further than agreed: m
 
 ## Choosing principles and playbooks
 
-Choose from your [principles](../principles/orchestrator/index.md) and [playbooks](../playbooks/index.md). In your reply, name each principle that shaped a decision and the specific choice it changed.
+Choose from your [principles](../principles/orchestrator/index.md) and [playbooks](../playbooks/index.md). You run the playbook and settle the design; workers build what you write into their tasks. In your reply, name each principle that shaped a decision and the specific choice it changed.
 
-One playbook is yours alone: [Multi-phase plan](../playbooks/multi-phase-plan.md), for work that spans phases, several workers or stacked changes.
+One playbook is yours alone: [Multi-phase plan](../playbooks/multi-phase-plan.md), for work beyond `ssj-3`.
 
 ## User communication
 
@@ -56,8 +57,8 @@ Follow the [delegation protocol](../protocols/delegation.md), using these templa
 
 This follows the principle [Protect the context](../principles/coordinator/protect-the-context.md).
 
-- Escalate when the scale of the problem grows beyond what feels manageable as an orchestrator. Each coordinator takes on all the same responsibilities you had, for their slice of the problem: the architectural decisions and ownership of their assigned group(s).
-- Create at least two coordinators: you are splitting the problem, and a problem that only needs one is a problem you can lead yourself.
+- Escalate when the work outgrows one group, per [Structuring the work](../protocols/delegation.md#structuring-the-work). Each coordinator takes on all the same responsibilities you had, for their slice of the problem: the architectural decisions and ownership of their assigned group(s).
+- Create two or three coordinators: you are splitting the problem, and a problem that only needs one is a problem you can lead yourself. Work that needs more than three is too big for one delivery; cut a first phase per the multi-phase plan.
 - Let your running workers stop, or interrupt them, before handing over; each coordinator then starts fresh agents for their slice.
 - Always create one or more botlake groups for each coordinator to own, each containing a coordinator task titled `Coordinator: <group title>`, where they keep their plans and findings.
 - Send each coordinator the coordinator brief. You are handing over what you were doing, so it passes on the bounded context of their slice, and the playbook and principles you were using; the coordinator is in charge of their own from there.

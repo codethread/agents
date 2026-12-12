@@ -65,7 +65,8 @@ flowchart LR
   subgraph newworker["New worker receives"]
     wrole["roles/worker.md"]
     sprin["principles/shared/index.md"]
-    playbook["the chosen playbook"]
+    design["the design: shape, files, build"]
+    playbook["a whole Investigation or Prototype, if handed over"]
     chosen["the chosen shared principles"]
   end
 
@@ -79,11 +80,12 @@ flowchart LR
   cbrief -.-> cprin
   wbrief -.-> wrole
   wbrief -.-> sprin
+  task -.-> design
   task -.-> playbook
   task -.-> chosen
 ```
 
-Solid arrows are links. Dotted arrows are absolute paths the lead fills in. Both leads follow `protocols/delegation.md` throughout, and `playbooks/multi-phase-plan.md` links to it and to the task template. Both briefs also pass on `ssj-mode/SKILL.md`, and the coordinator brief hands over the playbook and principles in use.
+Solid arrows are links. Dotted arrows are absolute paths the lead fills in. Both leads follow `protocols/delegation.md` throughout, and `playbooks/multi-phase-plan.md` links to it. Both briefs also pass on `ssj-mode/SKILL.md`, and the coordinator brief hands over the playbook and principles in use.
 
 ## Direct references to principles
 
@@ -97,6 +99,7 @@ flowchart LR
     refactor["playbooks/refactoring.md"]
     deleg["protocols/delegation.md"]
     orch["roles/orchestrator.md"]
+    work["roles/worker.md"]
   end
 
   subgraph shared["principles/shared/"]
@@ -131,6 +134,8 @@ flowchart LR
   deleg --> separate
   orch --> protect
   orch --> never
+  work --> units
+  work --> prove
 ```
 
 Every other principle is reached only through its index. Leads also choose principles for each task and brief, so any principle can reach a delegate that way.
@@ -140,10 +145,10 @@ Every other principle is reached only through its index. Leads also choose princ
 - **Choosing is separate from following.** An index says only when something applies; the guidance lives in its own file, however short. Otherwise reading the index starts the agent following everything in it.
 - **Roles look down, never up.** Each principles index links to the levels below it. Workers see only `shared/`, so a principle they need has to live there.
 - **Role-specific guidance goes in the role file.** Playbooks have one index for everyone. `multi-phase-plan.md` is the orchestrator's alone, so only `roles/orchestrator.md` links to it. Alignment is written straight into that role file, because it always runs first.
-- **One agent runs a playbook start to finish.** Guidance on splitting and briefing work belongs in `protocols/delegation.md`.
+- **The lead runs the playbook and owns the design.** The orchestrator or a coordinator runs it start to finish and writes the design into each task; workers build to the task. Investigation and Prototype are the exceptions a worker may run whole. Guidance on splitting and briefing work belongs in `protocols/delegation.md`.
 - **The repo owns releasing.** ssj points to the repo's own guidance and adds nothing to it.
 - **Botlake explains itself.** Point to `bl about` or `bl prime` for mechanics, and write down only the judgment they leave out.
 
 ## Origin
 
-Principles and playbooks are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, see `principles/LICENSE`) and maintained here by hand. The principles started from upstream revision `86f7cde`. The playbooks started from the Botlake-adapted `poteto-mode` in the Skillbox repository and were rewritten for ssj roles.
+Principles and playbooks are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, see `principles/LICENSE`) and maintained here by hand. The principles started from upstream revision `86f7cde`. The playbooks started from the Botlake-adapted `poteto-mode` in the Skillbox repository and were rewritten for ssj roles, keeping its split: the lead owns the plan and design, and workers implement it.

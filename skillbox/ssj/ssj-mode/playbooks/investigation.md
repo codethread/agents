@@ -9,4 +9,4 @@
    - **Explanation:** overview, key concepts, how it works, where things live, gotchas. Drop any that do not apply.
    - **Decision:** your recommendation, with a tradeoffs table.
 
-**Task notes:** the answer, with your real judgment. Say so if the premise is wrong. If it calls for a code change, name the playbook that fits and leave the change to your lead.
+**Notes:** the answer, with your real judgment. Say so if the premise is wrong. If it calls for a code change, name the playbook that fits; the change is separate work.

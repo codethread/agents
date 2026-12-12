@@ -9,20 +9,36 @@
 
 ## Structuring the work
 
-Run `bl about work` before creating any tasks, to learn how tasks, groups, gates and dependencies behave. Then divide the work between them:
+A task is any delegated unit of work: implementation, investigation, prototyping or review. Before writing implementation tasks:
 
+1. Search for historical work with `bl work list --search TEXT` to gather wider context; it includes closed work.
+2. Run `bl about work` to learn how tasks, groups, gates and dependencies behave.
+3. Settle the unknowns. Delegate an [Investigation](../playbooks/investigation.md) for each question about the existing system, and a [Prototype](../playbooks/prototype.md) for each question that running something would answer. Keep genuine product or preference calls for the user.
+
+Then divide the work into tasks:
+
+- **Always under a group:** reuse an existing group where one fits, or reopen an old one. Its description records the split and why, what the unknowns settled, the alternatives you rejected, and the risks with the task each one lands in.
+- **A group is what one lead can manage:** roughly 10–15 implementation tasks, fewer when they are large; investigations, prototypes and reviews do not count. It is a ceiling, not a target, and the judgment is yours. Work that outgrows one group is a reason to escalate.
 - **One deliverable per task:** one concrete, measurable change for a single agent. Use the fewest tasks that hold, and keep tightly coupled code with one worker.
 - **Blocking work first:** find what everything else waits on, and make it a prerequisite.
 - **Parallel where separate:** run tasks side by side when they touch different files, services or layers.
 - **One writer at a time:** when two tasks would write the same thing, split it, per [Separate Before Serializing Shared State](../principles/shared/separate-before-serializing-shared-state.md), or order the tasks.
 - **Criteria name the evidence:** a command and its expected output, a check on the real surface, or an artifact. If you cannot name it, the task is not scoped yet.
 - **Independent verification where mistakes are costly:** add a task for a worker who did not write the change, to run it as its user would and report pass or fail with evidence.
+- **Pilot first:** take one task through build and verification before starting the rest, so a flaw in the brief costs one worker instead of all of them. Then update the remaining tasks with what you learned.
+- **The user is a last resort:** assign to them with `--audience HITL --assignee=$(whoami)` only when oracle cannot unblock you, or with their prior consent.
 
 ## Briefing workers
 
 - Always create one or more botlake tasks for each worker to implement, using the task template; a single task is the norm.
+- Settle the design before briefing. Each implementation task's `Design` carries the shape, files and build from the playbook you are running, so the worker builds rather than designs. Every task's criteria name the evidence, per [Structuring the work](#structuring-the-work); a review task is its criteria and the artifact to check.
+- Set `--precedent` on the task for each file the worker should copy from.
 - Workers must receive the worker brief. You decide who closes each task, and say so in the brief.
 - Each template is the full text to use: fill in every `{placeholder}`.
+
+## Scouting
+
+- Lean heavily on `scout` seats for exploration and recon. Let them filter the noise, but the facts are yours to re-read and verify.
 
 ## Fresh agents over rework
 
