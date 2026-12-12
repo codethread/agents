@@ -1,6 +1,6 @@
 # Repository lake
 
-This lake installs public Botlake runtime packages from npm. Install Bun and the matching `botlake` and `bl` CLIs; see [Botlake workspace setup](https://github.com/codethread/botlake/blob/main/docs/usage.md#packages-and-extension-selection). The shared `@botlake/extension-ct-config` preset is pinned to `0.7.5`, with Core and its required runtime companions pinned to `0.7.5`. Its public peers resolve through Bun’s isolated workspace links, and its independent UI `0.1.3` dependency is installed transitively rather than declared directly.
+This lake installs public Botlake runtime packages from npm. Install Bun and the matching `botlake` and `bl` CLIs; see [Botlake workspace setup](https://github.com/codethread/botlake/blob/main/docs/usage.md#packages-and-extension-selection). The shared `@botlake/extension-ct-config` preset is pinned to `0.10.0` alongside Core and its runtime companions. Its public peers resolve through Bun’s isolated workspace links, and its independent UI dependency is installed transitively rather than declared directly.
 
 From the repository root, `mise run` installs all dependencies with one Bun workspace install and the root `bun.lock`. To reinstall dependencies without the rest of bootstrap, run `bun install --frozen-lockfile` at the repository root. This private `agents-workspace` package owns the lake dependencies; development tools and configuration are shared with the root package.
 
