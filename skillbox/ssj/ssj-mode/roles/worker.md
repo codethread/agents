@@ -17,7 +17,9 @@ You will be given concrete principles to follow, but should your task require an
 ## Botlake tasks
 
 - Only work on the tasks delegated to you.
-- Durable outcomes live in the task notes, not in chat or mail: what you built, the evidence for each criterion, and anything that differed from the design.
+- At each task's stopping point, hand back in the task notes. Record what you did, the evidence for each criterion you could check and any departure from the design.
+- Resolve criteria only on tasks your brief asks you to close. Leave unmet or unverified criteria open.
 - Should you feel a new task is required, `mail` your lead with the stated 'what', 'why' & 'how' but only work under a new task once your lead has created it, following the instructions as written by them, not your own suggestion.
 - Your lead reserves the choice to change the task or delegate out to another agent.
 - When the design does not hold (the shape does not fit, a file is not where it says, or you keep reaching for the same workaround), `mail` your lead with what you found; the redesign is theirs. The same goes for a task you feel cannot be completed as stated, even if already started.
+- After you mail your lead, carry on with any independent work in your brief. If nothing else can proceed without their decision, hand back without waiting, even if the brief didn't anticipate the blocker.

@@ -33,7 +33,8 @@ Then divide the work into tasks:
 - Always create one or more botlake tasks for each worker to implement, using the task template; a single task is the norm.
 - Settle the design before briefing. Each implementation task's `Design` carries the shape, files and build from the playbook you are running, so the worker builds rather than designs. Every task's criteria name the evidence, per [Structuring the work](#structuring-the-work); a review task is its criteria and the artifact to check.
 - Set `--precedent` on the task for each file the worker should copy from.
-- Workers must receive the worker brief. You decide who closes each task, and say so in the brief.
+- Give every worker the worker brief. Name who closes each completed task and give the worker a concrete stopping point even if the goal proves unreachable. For example, "Stop when you've verified the fix or shown that it requires a change to the public API." Give separate limits when tasks can proceed independently.
+- On handover, read the evidence and take responsibility for anything still open. Decide what happens next and brief any further work yourself.
 - Each template is the full text to use: fill in every `{placeholder}`.
 
 ## Scouting
