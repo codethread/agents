@@ -20,13 +20,12 @@
 	],
 	"packageManager": "bun@1.4.2",
 	"scripts": {
-		"format": "prettier --write . .botlake",
-		"lint": "eslint . .botlake",
-		"lint:fix": "eslint . .botlake --fix",
+		"format": "prettier --write .",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
 		"typecheck:extensions": "tsc --noEmit -p tsconfig.pi.json",
 		"typecheck:scripts": "tsc --noEmit -p tsconfig.json",
-		"typecheck:lake": "bun run --filter agents-workspace typecheck",
-		"typecheck": "bun run typecheck:extensions && bun run typecheck:scripts && bun run typecheck:lake",
+		"typecheck": "bun run typecheck:extensions && bun run typecheck:scripts",
 		"test": "vitest run",
 		"changelog": "bun run scripts/changelog.ts",
 		"changelog:generate": "bun run scripts/generate-changelog.ts --write",
@@ -93,8 +92,5 @@
 	},
 	"patchedDependencies": {
 		"@gaodes/pi-test-harness@1.0.3": "patches/@gaodes__pi-test-harness@1.0.3.patch"
-	},
-	"workspaces": [
-		".botlake"
-	]
+	}
 }

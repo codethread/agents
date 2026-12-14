@@ -1,5 +1,0 @@
-{
-	"extends": "../tsconfig.base.json",
-	"include": ["lake.ts", "src/**/*.ts"],
-	"exclude": ["node_modules"]
-}

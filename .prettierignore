@@ -3,5 +3,4 @@ node_modules
 bun.lock
 /skillbox/lock.json
 .worktrees
-.botlake/vendor
 .agents/skills

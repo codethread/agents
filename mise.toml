@@ -8,12 +8,8 @@ enable_tools = ["bun", "node"]
 
 [tasks.bootstrap]
 alias = "default"
-description = "Install workspace dependencies, hooks, and generated skills"
+description = "Install dependencies, hooks, and generated skills"
 run = '''
 bun install --frozen-lockfile
 bun run --no-install skillbox sync --frozen
 '''
-
-[tasks.lake-start]
-description = "Start this lake in an already running Botlake supervisor"
-run = 'botlake lake start --workspace "{{ config_root }}"'

@@ -1,10 +1,10 @@
 # AGENTS.md
 
-- Bootstrap from the repository root with `mise run` after installing and trusting mise. It installs all Bun workspace dependencies, generated Skillbox copies, and local hooks; it does not start the lake or a server.
+- Bootstrap from the repository root with `mise run` after installing and trusting mise. It installs Bun dependencies, generated Skillbox copies, and local hooks.
 - Format: automatic via `bun run check` after all work completed.
-- Lint: `bun run lint` (ESLint; includes `.botlake`).
+- Lint: `bun run lint` (ESLint).
 - Test: `bun run test` (Vitest).
-- Typecheck: `bun run typecheck` (includes `.botlake` and project scripts; keep `exactOptionalPropertyTypes` enabled for Botlake Core inference).
+- Typecheck: `bun run typecheck` (Pi extensions, project scripts, and TypeScript in the skill bundles).
 - Verify all checks: `bun run check` runs lint -> typecheck -> tests -> format (Prettier) -> changelog sync.
 - Query the recorded package history with `bun run changelog`; regenerate or verify `CHANGELOG.md` with `bun run changelog:generate` / `bun run changelog:check`.
 - When building extensions:
