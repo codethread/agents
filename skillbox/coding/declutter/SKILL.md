@@ -17,7 +17,7 @@ Remove cruft that was introduced or made obvious during the session:
 - unused imports, dead code, abandoned helper functions, and obsolete tests/fixtures
 - hanging shells or background processes you started
 
-Scratch for a task belongs in `/tmp/claude/<full-task-id>/` (the whole id, e.g. `/tmp/claude/027-wish-lake/`). Once your task is done, delete that directory.
+Once your task is done, delete the scratch you created: your worktree's `.wip/`, or `/tmp/agents/<your Botlake identity>/` outside a worktree.
 
 Keep the code focused on what it does now. Git history preserves what changed; comments should not narrate previous implementations.
 
