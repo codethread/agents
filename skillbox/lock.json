@@ -204,6 +204,12 @@
     "ssj": {
       "members": [
         {
+          "name": "afk",
+          "directory": "afk",
+          "source": ".",
+          "path": "skillbox/ssj/afk"
+        },
+        {
           "name": "ssj",
           "directory": "ssj",
           "source": ".",
@@ -222,7 +228,7 @@
           "path": "skillbox/ssj/sup"
         }
       ],
-      "sourceHash": "4926f5c23141b47be7c0b207a0103edf477a42e676a9274f66731add0bae2347"
+      "sourceHash": "496e3358143a71b66bde3fac7be01ebee7addc7c5163a44302263c261d91352d"
     },
     "writing": {
       "members": [
@@ -345,6 +351,11 @@
       "bundle": "projects",
       "directory": "github",
       "hash": "c8d5b6537bc7b446a6a020f6c22c72ba3ae7ea4f133f0375f6199b4032694307"
+    },
+    "afk": {
+      "bundle": "ssj",
+      "directory": "afk",
+      "hash": "a8a692e9ee0e45c207b1c4c53526d6eae15e0289a3975dc36b99ebb5dcfc4759"
     },
     "ssj": {
       "bundle": "ssj",
