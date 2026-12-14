@@ -228,7 +228,7 @@
           "path": "skillbox/ssj/sup"
         }
       ],
-      "sourceHash": "496e3358143a71b66bde3fac7be01ebee7addc7c5163a44302263c261d91352d"
+      "sourceHash": "0b346f93373bb46eab50e8b3082844d7ebb60e973f5aaac3bec6e0a6cf7224a4"
     },
     "writing": {
       "members": [
@@ -365,7 +365,7 @@
     "ssj-mode": {
       "bundle": "ssj",
       "directory": "ssj-mode",
-      "hash": "292f1d840b012f0ab31b497a65de944239df99405e82c3bcf3900ab9673f65d5"
+      "hash": "70b98c6487d064cfcdb1c327fcce8abf737a3188afa849b9901be739057b7315"
     },
     "sup": {
       "bundle": "ssj",

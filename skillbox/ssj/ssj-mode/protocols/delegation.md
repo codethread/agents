@@ -26,7 +26,7 @@ Then divide the work into tasks:
 - **Criteria name the evidence:** a command and its expected output, a check on the real surface, or an artifact. If you cannot name it, the task is not scoped yet.
 - **Independent verification where mistakes are costly:** add a task for a worker who did not write the change, to run it as its user would and report pass or fail with evidence.
 - **Pilot first:** take one task through build and verification before starting the rest, so a flaw in the brief costs one worker instead of all of them. Then update the remaining tasks with what you learned.
-- **The user is a last resort:** assign to them with `--audience HITL --assignee=$(whoami)` only when oracle cannot unblock you, or with their prior consent.
+- **The user is a last resort:** [Bring the Evidence](../principles/shared/bring-the-evidence.md) before assigning a decision to the user. Assign to them with `--audience HITL --assignee=$(whoami)` only when oracle cannot unblock you, or with their prior consent.
 
 ## Briefing workers
 

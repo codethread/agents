@@ -22,6 +22,7 @@ For every role. Match the situation to a principle, then read its file before ap
 **Verification**
 
 - [Prove It Works](prove-it-works.md): before declaring any task done
+- [Bring the Evidence](bring-the-evidence.md): before escalating a decision to the user
 - [Sequence Verifiable Units](sequence-verifiable-units.md): multi-step work, and ordering commits or PRs
 - [Build the Lever](build-the-lever.md): non-trivial edits, migrations, analyses or checks that a script could do or prove
 - [Test Behavior, Not Implementation](test-behavior-not-implementation.md): writing, changing or keeping a test

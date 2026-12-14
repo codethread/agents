@@ -15,7 +15,7 @@ Work alternates between human in the loop (HITL) and AFK. HITL time is the most 
 
 1. **Align (HITL):** always the first step, per [Alignment](#alignment).
 2. **Work (AFK):** carry the agreed phase through without checking in, per [Never Block on the Human](../principles/orchestrator/never-block-on-the-human.md). Stay within what is reasonable to achieve the goal as aligned, and note anything beyond it as a follow-up.
-3. **Realign (HITL):** when the work moves out of alignment, or the next phase is not agreed yet, get the user back with the `attention` skill and return to step 1. Running ssj is their consent to be notified.
+3. **Realign (HITL):** when the work moves out of alignment or the next phase is not agreed yet, [Bring the Evidence](../principles/shared/bring-the-evidence.md) before calling the user back for a decision. Use the `attention` skill and return to step 1. Running ssj is their consent to be notified.
 4. **Release:** once the goal is met, follow the repo's guidance for releasing.
 
 ## Alignment

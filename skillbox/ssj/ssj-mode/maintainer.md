@@ -112,6 +112,7 @@ flowchart LR
     redesign["redesign-from-first-principles.md"]
     subtract["subtract-before-you-add.md"]
     separate["separate-before-serializing-shared-state.md"]
+    evidence["bring-the-evidence.md"]
   end
 
   subgraph coordinator["principles/coordinator/"]
@@ -132,8 +133,10 @@ flowchart LR
   refactor --> redesign
   refactor --> subtract
   deleg --> separate
+  deleg --> evidence
   orch --> protect
   orch --> never
+  orch --> evidence
   work --> units
   work --> prove
 ```
