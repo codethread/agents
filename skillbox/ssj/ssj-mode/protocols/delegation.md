@@ -28,6 +28,14 @@ Then divide the work into tasks:
 - **Pilot first:** take one task through build and verification before starting the rest, so a flaw in the brief costs one worker instead of all of them. Then update the remaining tasks with what you learned.
 - **The user is a last resort:** [Bring the Evidence](../principles/shared/bring-the-evidence.md) before assigning a decision to the user. Assign to them with `--audience HITL --assignee=$(whoami)` only when oracle cannot unblock you, or with their prior consent.
 
+## Kit Lists (optional Hub pilot)
+
+For a batch of related tasks in Hub, give the unlisted `blacksmith` seat one preparation task under the group. Repeat `--repo KEY` for each affected repository on every task, including preparation, Scouts and reviews. Launch with `--target` on the preparation task. Give it the worker task IDs, checkouts and stopping points. Ask for a Kit List issue per task. It can use Scouts for bounded lookups.
+
+Read each selection with `bl kit show ISSUE` and check it against the current brief. Resolve gaps as lead. Append the exact `brief` to the normal worker prompt and launch with `--target TASK --context '{"kitIssue":"ISSUE"}'`. Keep other tools available. Workers use their usual handover. When the seat or advice is unavailable, brief the worker directly.
+
+After settlement run `bl kit history GROUP --snapshot` before activity expires. Compare with similar ordinary delegations on the same stack. Include preparation, Scouts, retries and lead effort. Record what workers had to discover for themselves.
+
 ## Briefing workers
 
 - Always create one or more botlake tasks for each worker to implement, using the task template; a single task is the norm.
