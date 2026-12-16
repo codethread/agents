@@ -76,11 +76,11 @@ This follows the principle [Protect the context](references/principles/coordinat
 - Escalate when the work outgrows one group, per [Structuring the work](#structuring-the-work). Each coordinator takes on all the same responsibilities you had, for their slice of the problem: the architectural decisions and ownership of their assigned group(s).
 - Create two or three coordinators: you are splitting the problem, and a problem that only needs one is a problem you can lead yourself. Work that needs more than three is too big for one delivery; cut a first phase per the multi-phase plan.
 - Let your running workers stop, or interrupt them, before handing over; each coordinator then starts fresh agents for their slice.
-- Always create one or more botlake groups for each coordinator to own, each containing a coordinator task titled `Coordinator: <group title>`, where they keep their plans and findings.
+- Always create one or more botlake groups for each coordinator to own, each containing an exploration task titled `Coordinator: <group title>`, where they keep their plans and findings.
 - Send each coordinator the [coordinator brief](#coordinator-brief). You are handing over what you were doing, so it passes on the bounded context of their slice, and the playbook and principles you were using; the coordinator is in charge of their own from there.
 - You are now the orchestrator between the slices, keeping them aligned.
 - The parent group carries the coordinators: as each one starts, add its botlake identity and slice to the group description, then `mail` any running agents that need to know.
-- As lead, you close each coordinator's group once you are satisfied its work is complete. Other work can be gated on that closure, so you own that view.
+- As lead, you close each coordinator's task and then its group once you are satisfied its work is complete. Other work can be gated on that closure, so you own that view.
 
 ### Coordinator brief
 

@@ -12,7 +12,7 @@ You will have received one or more botlake groups, each a slice of a larger prob
 
 ## Choosing principles and playbooks
 
-Choose from your principles and playbooks below. You run the playbook and settle the design; workers build what you write into their tasks. In your coordinator task notes, name each principle that shaped a decision and the specific choice it changed.
+Choose from your principles and playbooks below. You run the playbook and settle the design; workers build what you write into their tasks.
 
 ### Coordinator principles
 
@@ -30,13 +30,12 @@ Choose from your principles and playbooks below. You run the playbook and settle
 
 ## Coordinator task
 
-Each of your groups contains a coordinator task of your own, titled `Coordinator: <group title>`. Capture your plans, decisions and findings in its notes as you go, so the work can be handed over or broken down further from there.
+Each group holds your exploration task, `Coordinator: <group title>`. Keep plans, decisions and discoveries in its findings as you go, naming any principle that changed a decision.
 
 ## Lead communication
 
-- Create and change tasks within your group(s) as the work needs.
-- The parent group's description lists the coordinators and the slice each one owns.
-- Should a decision affect work beyond your group(s), `mail` your lead so they can keep the slices aligned.
-- Should you feel a group cannot be completed as stated, even if already started, `mail` your lead for guidance.
-- Once every other task in a group is closed, close your coordinator task and `mail` your lead that the group is ready for them to close.
+- Create and change tasks within your groups as needed.
+- `mail` your lead when a decision could change ongoing work beyond your groups. Coordinate with peers listed in the parent group. Carry on with independent work and return without waiting when nothing else can proceed.
+- Reply once every other task in a group is closed or the group cannot be completed as stated. Your lead closes your coordinator task and the group.
+
 {{include ../shared/delegation.md}}

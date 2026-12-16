@@ -6,7 +6,7 @@ skillbox:
 ## Delegation
 
 - Delegates already know botlake and its ecosystem; they receive the same primers as you.
-- Start delegates in your current lake, with `--cwd` set to the repo they will work in. They pick up that repo's agent instructions and skills, while sharing your groups, tasks and `mail`.
+- Start delegates in your current lake, with `--cwd REPO --target TASK`. Use the coordinator task for a coordinator. Only the targeted task links to the run. They pick up that repo's agent instructions and skills, while sharing your groups, tasks and `mail`.
 - Always give absolute paths to the skills, playbooks and principles you reference: a delegate in another repo will not have the same skills there.
 - Give each delegate principles from its own level or below: shared for workers, coordinator or shared for coordinators. Apply those from your own level yourself, and pass on the resulting decision.
 - Always state your botlake identity so your delegates may `mail` you during work.
@@ -35,7 +35,7 @@ Then divide the work into tasks:
 
 ### Kit Lists (optional Hub pilot)
 
-For a batch of related tasks in Hub, give the unlisted `blacksmith` seat one preparation task under the group. Repeat `--repo KEY` for each affected repository on every task, including preparation, Scouts and reviews. Launch with `--target` on the preparation task. Give it the worker task IDs, checkouts and stopping points. Ask for a Kit List issue per task. It can use Scouts for bounded lookups.
+For a batch of related tasks in Hub, give the unlisted `blacksmith` seat one preparation task (`--purpose exploration`) under the group. Repeat `--repo KEY` for each affected repository on every task, including preparation, Scouts and reviews. Launch with `--target` on the preparation task. Give it the worker task IDs, checkouts and stopping points. Ask for a Kit List issue per task. It can use Scouts for bounded lookups.
 
 Read each selection with `bl kit show ISSUE` and check it against the current brief. Resolve gaps as lead. Append the exact `brief` to the normal worker prompt and launch with `--target TASK --context '{"kitIssue":"ISSUE"}'`. Keep other tools available. Workers use their usual handover. When the seat or advice is unavailable, brief the worker directly.
 
@@ -46,8 +46,7 @@ After settlement run `bl kit history GROUP --snapshot` before activity expires. 
 - Always create one or more botlake tasks for each worker to implement, using the [task template](#task-template); a single task is the norm.
 - Settle the design before briefing. Each implementation task's `Design` carries the shape, files and build from the playbook you are running, so the worker builds rather than designs. Every task's criteria name the evidence, per [Structuring the work](#structuring-the-work); a review task is its criteria and the artifact to check.
 - Set `--precedent` on the task for each file the worker should copy from.
-- Give every worker the [worker brief](#worker-brief). Name who closes each completed task and give the worker a concrete stopping point even if the goal proves unreachable. For example, "Stop when you've verified the fix or shown that it requires a change to the public API." Give separate limits when tasks can proceed independently.
-- On handover, read the evidence and take responsibility for anything still open. Decide what happens next and brief any further work yourself.
+- Give every worker the [worker brief](#worker-brief) with a concrete stopping point even if the goal proves unreachable. For example, "Stop when you've verified the fix or shown that it requires a change to the public API." Give separate limits when tasks can proceed independently.
 - Each template is the full text to use: fill in every `{placeholder}`.
 
 #### Task template
@@ -57,6 +56,10 @@ After settlement run `bl kit history GROUP --snapshot` before activity expires. 
 #### Worker brief
 
 {{include ./templates/worker-brief.md}}
+
+### Collecting results
+
+Read the delegate's reply with `bl agent show RUN_ID --show-result`, then check each task's Work record. To recover the run ID from a task, find the matching `from_id` in `bl edge list TASK --relation serves`. Verify implementations before accepting them. Close completed tasks separately and leave unfinished tasks open. You own follow-up.
 
 ### Scouting
 
