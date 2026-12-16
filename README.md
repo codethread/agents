@@ -81,12 +81,19 @@ bunx @codethread/skillbox@0.6.0 add skillbox /absolute/path/to/agents agents \
 | `writing`    | Agent-context audits, agent-facing CLI design, Mermaid, and agent instruction authoring |
 | `harness`    | Browser automation, session introspection, benchmarks, and tmux workflows               |
 | `projects`   | GitHub project guidance and repository documentation conventions                        |
+| `ssj`        | Orchestrator, coordinator and worker skills with shared playbooks and principles        |
 
 The `discussion` bundle imports design and interview guidance from [mattpocock/skills](https://github.com/mattpocock/skills); `writing` imports agent instruction authoring from the same source. Skillbox records exact upstream revisions in this repository's lockfile.
 
 The destination id `agents` combines the selected upstream bundles and is added to the consuming project's `install` list. Skillbox copies skills and their supporting files into `.agents/skills/` and links `.claude/skills` to it. Commit `skillbox/config.json` and `skillbox/lock.json` in the consuming project; restore with `bunx @codethread/skillbox@0.6.0 sync --frozen`. Git sources remain pinned until an explicit reviewed update. It rejects existing unmanaged skill directories rather than overwriting them. Keep source changes in this repository's bundles, not in generated client copies.
 
 Former slash commands are user-invoked skills: Claude Code uses `/<name>`, Pi uses `/skill:<name>`, and Codex uses `$<name>`. In Pi, trust/approve the consuming project to enable project-local skill discovery. Related commands use domain-first names so they group together in skill pickers, such as `git-{commit,worktree-cleanup}`. `agent-session-introspection` covers Claude Code, Codex and Pi sessions in one skill, with a reference per harness. Use `declutter` for session cleanup, including harvesting durable outcomes before removing completed plan/task artifacts.
+
+## SSJ roles
+
+Import the whole `ssj` bundle with a Skillbox CLI that supports Markdown includes. All three roles disable automatic invocation. Start as Orchestrator with `/ssj` in Claude Code, `/skill:ssj` in Pi or `$ssj` in Codex. The briefs point delegates directly at their installed `ssj-coordinator` or `ssj-worker` entry. Each role is self-contained: its entry inlines the principle and playbook indexes and the brief templates it uses, and its own `references/` holds the principles and playbooks they link to. Both leads receive the same delegation guidance inline.
+
+For the include graph and preview commands, see [SSJ maintenance](skillbox/ssj/shared/maintainer.md).
 
 ## Harness hooks
 
