@@ -62,14 +62,14 @@ checkout selects the pair in its project settings, without changing global setti
 Run from a consuming project:
 
 ```bash
-bunx @codethread/skillbox@0.6.0 add skillbox codethread/agents agents \
+bunx @codethread/skillbox@0.7.0 add skillbox codethread/agents agents \
   --bundle dev --bundle coding --bundle discussion --bundle projects --bundle writing --bundle harness
 ```
 
 For an unpublished local checkout, use its repository root instead:
 
 ```bash
-bunx @codethread/skillbox@0.6.0 add skillbox /absolute/path/to/agents agents \
+bunx @codethread/skillbox@0.7.0 add skillbox /absolute/path/to/agents agents \
   --bundle dev --bundle coding --bundle discussion --bundle projects --bundle writing --bundle harness
 ```
 
@@ -85,13 +85,13 @@ bunx @codethread/skillbox@0.6.0 add skillbox /absolute/path/to/agents agents \
 
 The `discussion` bundle imports design and interview guidance from [mattpocock/skills](https://github.com/mattpocock/skills); `writing` imports agent instruction authoring from the same source. Skillbox records exact upstream revisions in this repository's lockfile.
 
-The destination id `agents` combines the selected upstream bundles and is added to the consuming project's `install` list. Skillbox copies skills and their supporting files into `.agents/skills/` and links `.claude/skills` to it. Commit `skillbox/config.json` and `skillbox/lock.json` in the consuming project; restore with `bunx @codethread/skillbox@0.6.0 sync --frozen`. Git sources remain pinned until an explicit reviewed update. It rejects existing unmanaged skill directories rather than overwriting them. Keep source changes in this repository's bundles, not in generated client copies.
+The destination id `agents` combines the selected upstream bundles and is added to the consuming project's `install` list. Skillbox copies skills and their supporting files into `.agents/skills/` and links `.claude/skills` to it. Commit `skillbox/config.json` and `skillbox/lock.json` in the consuming project; restore with `bunx @codethread/skillbox@0.7.0 sync --frozen`. Git sources remain pinned until an explicit reviewed update. It rejects existing unmanaged skill directories rather than overwriting them. Keep source changes in this repository's bundles, not in generated client copies.
 
 Former slash commands are user-invoked skills: Claude Code uses `/<name>`, Pi uses `/skill:<name>`, and Codex uses `$<name>`. In Pi, trust/approve the consuming project to enable project-local skill discovery. Related commands use domain-first names so they group together in skill pickers, such as `git-{commit,worktree-cleanup}`. `agent-session-introspection` covers Claude Code, Codex and Pi sessions in one skill, with a reference per harness. Use `declutter` for session cleanup, including harvesting durable outcomes before removing completed plan/task artifacts.
 
 ## SSJ roles
 
-Import the whole `ssj` bundle with a Skillbox CLI that supports Markdown includes. All three roles disable automatic invocation. Start as Orchestrator with `/ssj` in Claude Code, `/skill:ssj` in Pi or `$ssj` in Codex. The briefs point delegates directly at their installed `ssj-coordinator` or `ssj-worker` entry. Each role is self-contained: its entry inlines the principle and playbook indexes and the brief templates it uses, and its own `references/` holds the principles and playbooks they link to. Both leads receive the same delegation guidance inline.
+Import the whole `ssj` bundle with Skillbox `0.7.0` or later, which expands the Markdown includes in role references. All three roles disable automatic invocation. Start as Orchestrator with `/ssj` in Claude Code, `/skill:ssj` in Pi or `$ssj` in Codex. The briefs point delegates directly at their installed `ssj-coordinator` or `ssj-worker` entry. Each role is self-contained: its entry inlines the principle and playbook indexes and the brief templates it uses, and its own `references/` holds the principles and playbooks they link to. Both leads receive the same delegation guidance inline.
 
 For the include graph and preview commands, see [SSJ maintenance](skillbox/ssj/shared/maintainer.md).
 
@@ -109,7 +109,7 @@ The Claude marketplace also exposes the `mermaid-kitty` mod. See the [hook refer
 
 ## Development
 
-This checkout pins Skillbox `0.6.0`. Its `skillbox/config.json` installs `coding`, `dev`, `discussion`, `harness`, `projects`, `ssj`, and `writing`, combining native bundles with pinned upstream contributions. The version 2 `skillbox/lock.json` records bundle provenance and managed installations. Restore them with `bun run --no-install skillbox sync --frozen`; edit the source bundles rather than installed copies. Generated `.agents/skills/` copies and the `.claude/skills` symlink are ignored by Git; quality checks exclude the installed copies. The symlink points to `.agents/skills/`. Any separate root `skills-lock.json` belongs to other tooling and is not managed by Skillbox.
+This checkout pins Skillbox `0.7.0`. Its `skillbox/config.json` installs `coding`, `dev`, `discussion`, `harness`, `projects`, `ssj`, and `writing`, combining native bundles with pinned upstream contributions. The version 2 `skillbox/lock.json` records bundle provenance and managed installations. Restore them with `bun run --no-install skillbox sync --frozen`; edit the source bundles rather than installed copies. Generated `.agents/skills/` copies and the `.claude/skills` symlink are ignored by Git; quality checks exclude the installed copies. The symlink points to `.agents/skills/`. Any separate root `skills-lock.json` belongs to other tooling and is not managed by Skillbox.
 
 Bootstrap and pre-commit use `sync --frozen`: they refuse missing or stale locks instead of refreshing them. When authoring changes under `skillbox/`, format your changes first and temporarily move `skillbox/.local/config.json` aside if you use a personal config. Run `bun run --no-install skillbox sync` explicitly to refresh the shared lock, then review and stage `skillbox/lock.json` with the inputs. Stage or set aside any remaining edits under `skillbox/` before committing. Prettier ignores the Skillbox lockfile.
 
