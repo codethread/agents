@@ -7,7 +7,11 @@
 # hook stdout can become model-visible context.
 set -u
 
-dir="${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue"
+state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+marker="$state_home/botlake/dialogue.enabled"
+[[ "$state_home" == /* && -f "$marker" && ! -L "$marker" ]] && exit 0
+
+dir="$state_home/codex-dialogue"
 mkdir -p "$dir" 2>/dev/null || exit 0
 
 payload=$(cat) || exit 0

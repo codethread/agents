@@ -51,9 +51,9 @@ Small index for the extensions shipped in this package. See each extension folde
 
 ## Session observability
 
-| Extension                                          | Summary                                                                                                                      |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| [`dialogue-capture`](./dialogue-capture/README.md) | Append schema-v1 dialogue records (prompts, final replies, file touches) to `~/.local/state/pi-dialogue/<session-id>.jsonl`. |
+| Extension                                          | Summary                                                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [`dialogue-capture`](./dialogue-capture/README.md) | Write schema-v1 dialogue logs unless Botlake Identity is opted in; inspect either writer's log with the debug reader. |
 
 ## Session UI utilities
 

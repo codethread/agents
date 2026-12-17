@@ -10,8 +10,9 @@
  */
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { randomUUID } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { isAbsolute, join } from "node:path";
 import { showDebugMessage } from "../components/debug-message/index.js";
 import {
 	buildRecord,
@@ -67,6 +68,7 @@ export default function dialogueCaptureExtension(pi: ExtensionAPI) {
 		event: DialogueEvent,
 		fields: Partial<Pick<DialogueRecord, "text" | "tool" | "file_path" | "reason">>,
 	): void {
+		if (botlakeDialogueEnabled()) return;
 		try {
 			const dir = dialogueStateDir();
 			mkdirSync(dir, { recursive: true });
@@ -145,4 +147,19 @@ export default function dialogueCaptureExtension(pi: ExtensionAPI) {
 			}
 		},
 	});
+}
+
+function botlakeDialogueEnabled(): boolean {
+	const stateHome = process.env.XDG_STATE_HOME || join(homedir(), ".local", "state");
+	if (!isAbsolute(stateHome)) return false;
+	try {
+		return (
+			lstatSync(join(stateHome, "botlake", "dialogue.enabled"), {
+				throwIfNoEntry: false,
+			})?.isFile() === true
+		);
+	} catch {
+		// Only a confirmed regular marker opts in.
+		return false;
+	}
 }

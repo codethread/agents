@@ -27,10 +27,12 @@ Run version command -> locate session -> inspect writer version
   `-- absent or ambiguous -> use the latest schema reference
 ```
 
-Read the selected schema reference before parsing schema-dependent fields or using its queries. Infer nothing about the release from timestamps. A resumed session can span several writer versions; use the matching reference for each.
+Read the selected schema reference before using its queries. If the table lists only scoped evidence for a writer, validate any additional fields you need against representative records. Infer nothing about the release from timestamps. A resumed session can span several writer versions; use the matching evidence for each.
 
 When the installed or writer version is missing from the table, record it by following [references/new-version.md](references/new-version.md), even when the latest reference's queries work. If queries fail or shapes differ, investigate the actual records before reading an empty result as missing activity.
 
 ## 3. Prefer stable sources
 
-Each harness reference names the stable dialogue log this repo's harness capture writes, and any cost tool to defer to. Use those first; parse raw transcripts only for questions they cannot answer. The shared dialogue log schema is [harness dialogue schema v1](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1).
+Start with the harness reference's stable dialogue log and cost tool. On hosts with Botlake Identity capture opted in, Identity writes to the same path using [dialogue schema v1](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1). Use the optional `botlake` object as source evidence; a prompt event, user role, or missing evidence does not prove human authorship.
+
+If writers overlapped, correlate repeated records with the native turn or message IDs before counting them. Do not deduplicate on text alone: a person can send the same words twice. Use the versioned native transcript for missing or malformed logs and for questions the stable log cannot answer, such as stronger attribution evidence or voice segments. Keep uncertain inputs separate from attributed human messages.
