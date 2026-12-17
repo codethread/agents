@@ -1,113 +1,70 @@
-import {
-	existsSync,
-	mkdirSync,
-	mkdtempSync,
-	readFileSync,
-	rmSync,
-	symlinkSync,
-	writeFileSync,
-} from "node:fs";
+import type { ExtensionRunner, SessionManager } from "@earendil-works/pi-coding-agent";
+import { createTestSession, says, type TestSession, when } from "@gaodes/pi-test-harness";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DialogueRecord } from "./capture.js";
-import dialogueCaptureExtension from "./index.js";
+import { join } from "node:path";
+import { afterEach, expect, it, vi } from "vitest";
+import dialogueDiagnostics from "./index.js";
 
-const tempDirs: string[] = [];
+let stateDir: string | undefined;
+let session: TestSession | undefined;
 
 afterEach(() => {
+	session?.dispose();
+	session = undefined;
+	vi.restoreAllMocks();
 	vi.unstubAllEnvs();
-	for (const dir of tempDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+	if (stateDir) rmSync(stateDir, { recursive: true, force: true });
+	stateDir = undefined;
 });
 
-function setup() {
-	const stateDir = mkdtempSync(join(tmpdir(), "pi-dialogue-capture-"));
-	tempDirs.push(stateDir);
+it("reports only Botlake v1 records without changing the log on a host without the marker", async () => {
+	stateDir = mkdtempSync(join(tmpdir(), "pi-dialogue-diagnostics-"));
 	vi.stubEnv("XDG_STATE_HOME", stateDir);
-	const handlers = new Map<string, (event: any, ctx: any) => unknown>();
-	dialogueCaptureExtension({
-		on: (name: string, handler: (event: any, ctx: any) => unknown) => handlers.set(name, handler),
-		registerFlag: vi.fn(),
-		registerCommand: vi.fn(),
-		getFlag: () => false,
-		getThinkingLevel: () => "low",
-	} as any);
-	const ctx = { cwd: "/repo", sessionManager: { getSessionId: () => "session-1" } };
-	const emit = (name: string, event: unknown = {}) => handlers.get(name)!(event, ctx);
-	const records = (): DialogueRecord[] =>
-		readFileSync(join(stateDir, "pi-dialogue/session-1.jsonl"), "utf8")
-			.trim()
-			.split("\n")
-			.map((line) => JSON.parse(line) as DialogueRecord);
-	return { emit, records, stateDir };
-}
+	session = await createTestSession({ extensionFactories: [dialogueDiagnostics] });
+	const runner: ExtensionRunner = session.session.extensionRunner;
+	const manager: SessionManager = session.session.sessionManager;
+	const sessionId = manager.getSessionId();
+	const logDir = join(stateDir, "pi-dialogue");
+	const logPath = join(logDir, `${sessionId}.jsonl`);
+	const record = {
+		v: 1,
+		event: "prompt",
+		ts: "2026-12-17T10:00:00.000Z",
+		session_id: sessionId,
+		prompt_id: "prompt-1",
+		cwd: session.cwd,
+		model: null,
+		thinking_level: null,
+		text: "Legacy capture",
+	};
+	const botlake = {
+		managed: false,
+		run_id: null,
+		mode: "interactive",
+		source: "interactive",
+		transcript_path: null,
+	};
+	const fixture = [
+		record,
+		{ ...record, botlake, text: "Botlake capture" },
+		{ ...record, botlake, v: 2, text: "Unsupported version" },
+	]
+		.map((entry) => `${JSON.stringify(entry)}\n`)
+		.join("");
+	mkdirSync(logDir);
+	writeFileSync(logPath, fixture);
 
-describe("dialogue-capture extension", () => {
-	it("yields all dialogue writes when Botlake is opted in", () => {
-		const { emit, stateDir } = setup();
-		mkdirSync(join(stateDir, "botlake"));
-		writeFileSync(join(stateDir, "botlake/dialogue.enabled"), "");
+	await session.run(when("Uncaptured prompt", [says("Uncaptured reply")]));
+	runner.setUIContext(undefined, "print");
+	const stdout = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+	const command = runner.getCommand("debug-dialogue-capture");
+	expect(command).toBeDefined();
+	await command!.handler("", runner.createCommandContext());
+	await runner.emit({ type: "session_shutdown", reason: "quit" });
 
-		emit("session_start");
-		emit("before_agent_start", { messageType: "user", prompt: "Synthetic prompt" });
-		emit("tool_result", { toolName: "read", input: { path: "/repo/a.ts" }, isError: false });
-		emit("agent_end", { messages: [{ role: "assistant", content: "Synthetic reply" }] });
-		emit("session_shutdown");
-
-		expect(existsSync(join(stateDir, "pi-dialogue"))).toBe(false);
-	});
-
-	it.each(["directory", "symlink", "relative state path"])("keeps writing with a %s", (kind) => {
-		const { emit, records, stateDir } = setup();
-		mkdirSync(join(stateDir, "botlake"));
-		const marker = join(stateDir, "botlake/dialogue.enabled");
-		if (kind === "directory") {
-			mkdirSync(marker);
-		} else if (kind === "symlink") {
-			const target = join(stateDir, "regular-file");
-			writeFileSync(target, "");
-			symlinkSync(target, marker);
-		} else {
-			writeFileSync(marker, "");
-			vi.stubEnv("XDG_STATE_HOME", relative(process.cwd(), stateDir));
-		}
-
-		emit("before_agent_start", { messageType: "user", prompt: "Synthetic prompt" });
-
-		expect(records()).toEqual([
-			expect.objectContaining({ event: "prompt", text: "Synthetic prompt" }),
-		]);
-	});
-
-	it("captures only user prompts and leaves custom-run replies and files uncorrelated", () => {
-		const { emit, records } = setup();
-		emit("session_start");
-		emit("before_agent_start", { messageType: "user", prompt: "First prompt" });
-		emit("agent_end", { messages: [{ role: "assistant", content: "First reply" }] });
-		emit("before_agent_start", {
-			messageType: "custom",
-			message: { customType: "continue", content: "Continue work", display: false },
-		});
-		emit("tool_result", { toolName: "read", input: { path: "/repo/a.ts" }, isError: false });
-		emit("agent_end", { messages: [{ role: "assistant", content: "Custom reply" }] });
-		emit("before_agent_start", { messageType: "user", prompt: "Next prompt" });
-		emit("agent_end", { messages: [{ role: "assistant", content: "Next reply" }] });
-
-		const captured = records();
-		expect(captured.map(({ event }) => event)).toEqual([
-			"prompt",
-			"reply",
-			"file",
-			"reply",
-			"prompt",
-			"reply",
-		]);
-		expect(captured[0]).toMatchObject({ text: "First prompt", prompt_id: expect.any(String) });
-		expect(captured[1]).toMatchObject({ text: "First reply", prompt_id: captured[0].prompt_id });
-		expect(captured[2]).toMatchObject({ file_path: "/repo/a.ts", prompt_id: null });
-		expect(captured[3]).toMatchObject({ text: "Custom reply", prompt_id: null });
-		expect(captured[4]).toMatchObject({ text: "Next prompt", prompt_id: expect.any(String) });
-		expect(captured[4].prompt_id).not.toBe(captured[0].prompt_id);
-		expect(captured[5]).toMatchObject({ text: "Next reply", prompt_id: captured[4].prompt_id });
-	});
+	expect(readFileSync(logPath, "utf8")).toBe(fixture);
+	expect(stdout).toHaveBeenCalledWith(
+		`**Log:** \`${logPath}\`\n**Events:** prompt: 1\n\n**Recent records:**\n- \`prompt\` Botlake capture\n`,
+	);
 });

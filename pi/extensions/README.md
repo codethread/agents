@@ -51,9 +51,9 @@ Small index for the extensions shipped in this package. See each extension folde
 
 ## Session observability
 
-| Extension                                          | Summary                                                                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [`dialogue-capture`](./dialogue-capture/README.md) | Write schema-v1 dialogue logs unless Botlake Identity is opted in; inspect either writer's log with the debug reader. |
+| Extension                                          | Summary                                                                          |
+| -------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [`dialogue-capture`](./dialogue-capture/README.md) | Inspect the current session’s Botlake Identity dialogue log without changing it. |
 
 ## Session UI utilities
 

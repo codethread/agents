@@ -17,13 +17,13 @@ Writer version: `session_meta.payload.cli_version` in raw rollouts. The desktop 
 
 ## Prefer the stable dialogue log
 
-Botlake Identity on opted-in hosts, or this repo's `harness` plugin elsewhere, writes a stable schema-v1 JSONL dialogue log to:
+[Botlake Identity](https://github.com/codethread/botlake/blob/main/plugins/identity/README.md#capture-dialogue-locally) writes a stable schema-v1 JSONL dialogue log to:
 
 ```text
 ${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue/<session-id>.jsonl
 ```
 
-Prefer this log for dialogue and file/tool activity. The [shared dialogue schema](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1) documents the optional `botlake` evidence. Hook submissions can include CLI automation, and overlapping writers can record the same turn.
+Prefer schema-v1 records with a `botlake` evidence envelope for dialogue and file/tool activity. Hook submissions can come from CLI automation, and a missing reply does not invalidate a submission.
 
 Use raw Codex rollouts for missing or malformed stable logs, source attribution, or voice speech not captured by hooks. Follow the selected version reference for realtime segments and avoid counting promoted speech twice:
 
@@ -33,13 +33,12 @@ ${CODEX_HOME:-$HOME/.config/codex}/sessions/YYYY/MM/DD/rollout-*.jsonl
 
 ## Variables
 
-| Variable       | Value                                                  | Notes                                      |
-| -------------- | ------------------------------------------------------ | ------------------------------------------ |
-| `DLG_DIR`      | `${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue` | Stable harness dialogue logs               |
-| `DLG`          | `DLG_DIR/<session-id>.jsonl`                           | One JSONL file per Codex session id        |
-| `CODEX_ROOT`   | `${CODEX_HOME:-$HOME/.config/codex}`                   | Codex config/state root                    |
-| `RAW_SESSIONS` | `CODEX_ROOT/sessions`                                  | Raw rollout JSONL fallback                 |
-| `DEBUG_LOG`    | `DLG_DIR/debug/raw.jsonl`                              | Raw hook payloads when debug capture is on |
+| Variable       | Value                                                  | Notes                               |
+| -------------- | ------------------------------------------------------ | ----------------------------------- |
+| `DLG_DIR`      | `${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue` | Stable harness dialogue logs        |
+| `DLG`          | `DLG_DIR/<session-id>.jsonl`                           | One JSONL file per Codex session id |
+| `CODEX_ROOT`   | `${CODEX_HOME:-$HOME/.config/codex}`                   | Codex config/state root             |
+| `RAW_SESSIONS` | `CODEX_ROOT/sessions`                                  | Raw rollout JSONL fallback          |
 
 ## Finding sessions
 
@@ -62,27 +61,31 @@ rg -il --fixed-strings 'text from the message' "$DLG_DIR"/*.jsonl |
 
 # Confirm a hit by showing matching prompts.
 DLG=<path-from-above>
-jq -r 'select(.event=="prompt" and (.text | ascii_downcase | contains("text from the message"))) |
+jq -r 'select(.v==1 and (.botlake | type=="object")) |
+  select(.event=="prompt" and (.text | ascii_downcase | contains("text from the message"))) |
   "\(.ts)  \(.text[:160])"' "$DLG"
 ```
 
 If `CODEX_SESSION_ID` is not set, locate the session by cwd or message text.
 That is usually more reliable than guessing from timestamps.
 
-## Debugging Agents capture
+## Reading the dialogue log
 
-Raw debug capture runs only when Agents is the writer; on an opted-in host, inspect the stable log and raw rollout instead.
+Check that the JSONL parses before treating it as complete. Use the read-only raw fallback for malformed logs.
 
 ```bash
-# Launch a fresh Codex process with raw hook payload capture enabled.
-CODEX_DIALOGUE_CAPTURE_DEBUG=1 codex
+identity_dialogue() {
+  jq -c 'select(.v==1 and (.botlake | type=="object"))' "$DLG"
+}
 
-# Inspect raw hook payloads.
-jq -c '.' "${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue/debug/raw.jsonl" | tail -20
+# Prompt and reply events in log order.
+identity_dialogue | jq -r 'select(.event=="prompt" or .event=="reply") |
+  "[\(.event)] \(.text)"'
+
+# File and tool events; shell commands can have no file path.
+identity_dialogue | jq -r 'select(.event=="file") |
+  "\(.ts)\t\(.tool)\t\(.file_path // .command // "")"'
 ```
-
-Debug payloads are useful when a field is missing from the stable log. The hook
-intentionally drops unsupported fields instead of blocking Codex.
 
 ## Finding raw rollouts
 

@@ -3,18 +3,5 @@
 	"owner": {
 		"name": "codethread"
 	},
-	"plugins": [
-		{
-			"name": "harness",
-			"source": {
-				"source": "local",
-				"path": "./plugins/harness"
-			},
-			"policy": {
-				"installation": "AVAILABLE",
-				"authentication": "ON_INSTALL"
-			},
-			"category": "Productivity"
-		}
-	]
+	"plugins": []
 }
