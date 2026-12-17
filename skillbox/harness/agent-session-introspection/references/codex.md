@@ -6,29 +6,26 @@ Operational notes and a small jq cookbook for inspecting Codex session history.
 
 Writer version: `session_meta.payload.cli_version` in raw rollouts. The desktop app can run a different version from the shell CLI.
 
-| Harness version      | Schema reference                                                                       | No change                                                  |
-| -------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `0.165.0-alpha.1.2`  | [references/codex/0.165.0-alpha.1.2.md](codex/0.165.0-alpha.1.2.md) — latest reference | Observed final-answer phase and realtime transcript stream |
-| `0.156.1`            | [references/codex/0.156.1.md](codex/0.156.1.md)                                        | Baseline                                                   |
-| `0.155.0-alpha.16.4` | [references/codex/0.156.1.md](codex/0.156.1.md)                                        | Yes — covered rollout fields match local app records       |
+| Harness version      | Schema reference                                                             | Verification                                                       |
+| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `0.178.0-alpha.5`    | [Desktop client input](codex/0.176.0-alpha.10.md#additional-scoped-evidence) | Scoped: ordinary client-input records and `client_id`              |
+| `0.177.4`            | [CLI exec source](codex/0.176.0-alpha.10.md#additional-scoped-evidence)      | Scoped: isolated `exec` submission and rollout source              |
+| `0.176.0-alpha.10`   | [0.176.0-alpha.10](codex/0.176.0-alpha.10.md) — latest reference             | Observed realtime roles and desktop client versus handoff evidence |
+| `0.165.0-alpha.1.2`  | [references/codex/0.165.0-alpha.1.2.md](codex/0.165.0-alpha.1.2.md)          | Observed final-answer phase and realtime transcript stream         |
+| `0.156.1`            | [references/codex/0.156.1.md](codex/0.156.1.md)                              | Baseline                                                           |
+| `0.155.0-alpha.16.4` | [references/codex/0.156.1.md](codex/0.156.1.md)                              | Yes — covered rollout fields match local app records               |
 
 ## Prefer the stable dialogue log
 
-Codex sessions run with this repo's `harness` plugin enabled write a
-stable, schema-v1 JSONL dialogue log to:
+Botlake Identity on opted-in hosts, or this repo's `harness` plugin elsewhere, writes a stable schema-v1 JSONL dialogue log to:
 
 ```text
 ${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue/<session-id>.jsonl
 ```
 
-The writer is `plugins/harness/.codex-plugin/hooks/capture.sh`; the shared schema is
-documented in [the harness dialogue schema](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1). Prefer this log for user/assistant dialogue and
-file/tool activity. It excludes raw model protocol noise and is the format this
-repo owns.
+Prefer this log for dialogue and file/tool activity. The [shared dialogue schema](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1) documents the optional `botlake` evidence. Hook submissions can include CLI automation, and overlapping writers can record the same turn.
 
-Use raw Codex rollout files for missing or malformed stable logs, or voice speech
-not captured by prompt/reply hooks. Follow the selected version reference for
-realtime segments and avoid counting promoted speech twice:
+Use raw Codex rollouts for missing or malformed stable logs, source attribution, or voice speech not captured by hooks. Follow the selected version reference for realtime segments and avoid counting promoted speech twice:
 
 ```text
 ${CODEX_HOME:-$HOME/.config/codex}/sessions/YYYY/MM/DD/rollout-*.jsonl
@@ -72,7 +69,9 @@ jq -r 'select(.event=="prompt" and (.text | ascii_downcase | contains("text from
 If `CODEX_SESSION_ID` is not set, locate the session by cwd or message text.
 That is usually more reliable than guessing from timestamps.
 
-## Debugging capture
+## Debugging Agents capture
+
+Raw debug capture runs only when Agents is the writer; on an opted-in host, inspect the stable log and raw rollout instead.
 
 ```bash
 # Launch a fresh Codex process with raw hook payload capture enabled.

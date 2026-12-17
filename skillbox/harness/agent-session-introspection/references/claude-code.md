@@ -7,20 +7,16 @@ transcripts.
 
 Writer version: `version` on conversation entries. A resumed session can contain entries from several Claude Code versions.
 
-| Harness version | Schema reference                                                               | No change |
-| --------------- | ------------------------------------------------------------------------------ | --------- |
-| `2.1.223`       | [references/claude-code/2.1.223.md](claude-code/2.1.223.md) — latest reference | Baseline  |
+| Harness version | Schema reference                                     | Verification                                                     |
+| --------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| `2.1.346`       | [2.1.346](claude-code/2.1.346.md) — latest reference | Scoped: typed, queued, task-notification and SDK source evidence |
+| `2.1.223`       | [2.1.223](claude-code/2.1.223.md)                    | Baseline                                                         |
 
 ## Prefer stable sources first
 
 Reach for raw transcript parsing only when these don't cover the question:
 
-- **Dialogue (user ↔ assistant text)**: sessions run with the harness plugin
-  enabled also write a stable, plugin-owned JSONL dialogue log to
-  `${XDG_STATE_HOME:-$HOME/.local/state}/claude-dialogue/<session_id>.jsonl`
-  (schema v1 and queries: [the harness dialogue schema](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1), the harness plugin README). Prefer
-  it whenever it exists for the session; it already excludes tool noise,
-  thinking, and mid-turn preamble.
+- **Dialogue (user ↔ assistant text)**: Botlake Identity on opted-in hosts, or the Agents harness plugin elsewhere, writes `${XDG_STATE_HOME:-$HOME/.local/state}/claude-dialogue/<session_id>.jsonl`. Prefer the [stable dialogue log](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1) for Q&A. Use the versioned native transcript when the log is missing or malformed, or to corroborate typed/queued input and distinguish task notifications, plugin input, or ambiguous SDK input.
 - **Cost / token usage**: defer to ccusage — `bunx ccusage session --json`
   (fallback: `npx -y ccusage session --json`; also `daily`, `blocks`, see
   `--help`). Transcript usage entries carry **no cost field**, and pricing
@@ -53,7 +49,7 @@ by reading `.cwd` off a conversation entry rather than trusting the path.
 
 **Your own session**: if you are the running Claude Code agent, your session id
 is in the Bash tool environment as `$CLAUDE_CODE_SESSION_ID`. Your own dialogue
-log (when the harness plugin was active at session start) is
+log (when a writer was active) is
 `${XDG_STATE_HOME:-$HOME/.local/state}/claude-dialogue/$CLAUDE_CODE_SESSION_ID.jsonl`,
 and your own transcript resolves via the `fd` recipe below with that id.
 
