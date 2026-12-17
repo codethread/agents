@@ -19,7 +19,7 @@ Local verification on 2026-12-17 used Pi `1.10.0` (Pi-Bolt `1.4.9`). The install
 
 ## Prefer the stable dialogue log for dialogue
 
-Botlake Identity on opted-in hosts, or the Agents `dialogue-capture` extension elsewhere, writes `${XDG_STATE_HOME:-$HOME/.local/state}/pi-dialogue/<session-id>.jsonl`. Prefer the [stable dialogue log](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1) and its optional `botlake` evidence for Q&A. Use the selected raw-session reference for missing or malformed logs, tool audits, costs and branches. A user message in the raw session does not distinguish a human from headless or injected input.
+[Botlake Identity](https://github.com/codethread/botlake/blob/main/plugins/identity/README.md#capture-dialogue-locally) writes `${XDG_STATE_HOME:-$HOME/.local/state}/pi-dialogue/<session-id>.jsonl`. Prefer schema-v1 records with a `botlake` envelope for Q&A. Use the selected raw-session reference for missing or malformed logs, tool audits, costs and branches. A user message in the raw session does not distinguish a human from headless or injected input.
 
 ## Variables
 

@@ -1,17 +1,17 @@
 # agents
 
-An installable toolkit for Pi, Codex, and Claude Code. It ships Skillbox bundles, Pi extensions and themes, a hooks-only harness plugin, and a Claude Code mermaid mod.
+An installable toolkit for Pi, Codex, and Claude Code. It ships Skillbox bundles, Pi extensions and themes, a Claude Code window-title plugin, and a Claude Code mermaid mod.
 
 ## What is included
 
-| Path                     | Consumer feature                                                           |
-| ------------------------ | -------------------------------------------------------------------------- |
-| `pi/extensions/`         | Pi tools, messaging, prompt, CLI, and UI extensions                        |
-| `pi/themes/`             | Rose Pine themes for Pi                                                    |
-| `skillbox/`              | Repository-local skill bundles, including user-invoked workflow commands   |
-| `plugins/harness/`       | Claude Code and Codex dialogue-capture hooks and Claude window-title hooks |
-| `plugins/mermaid-kitty/` | Claude Code mod drawing mermaid blocks as inline images (kitty graphics)   |
-| `.pi/`                   | Project-local configuration used only while developing this repository     |
+| Path                     | Consumer feature                                                         |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `pi/extensions/`         | Pi tools, messaging, prompt, CLI, and UI extensions                      |
+| `pi/themes/`             | Rose Pine themes for Pi                                                  |
+| `skillbox/`              | Repository-local skill bundles, including user-invoked workflow commands |
+| `plugins/harness/`       | Claude Code window-title hook                                            |
+| `plugins/mermaid-kitty/` | Claude Code mod drawing mermaid blocks as inline images (kitty graphics) |
+| `.pi/`                   | Project-local configuration used only while developing this repository   |
 
 ## Install the Pi package
 
@@ -35,7 +35,7 @@ Pi reads the package resources declared in `package.json#pi`, including the sour
 The package includes:
 
 - a package-owned, tool-aware system prompt with global/project `agent.njk` rules;
-- project structure and dialogue-capture context;
+- project structure and [read-only dialogue diagnostics](pi/extensions/dialogue-capture/README.md);
 - built-in tool replacements;
 - explicitly authorized [self-termination](pi/extensions/tools/self-terminate/README.md), with graceful Pi shutdown and optional Rex tab cleanup;
 - prompt history, status, and other optional UI extensions;
@@ -95,17 +95,11 @@ Import the whole `ssj` bundle with Skillbox `0.7.0` or later, which expands the 
 
 For the include graph and preview commands, see [SSJ maintenance](skillbox/ssj/shared/maintainer.md).
 
-## Harness hooks
+## Claude Code plugins
 
-Skillbox distributes skill files, not hooks. The existing `harness` plugin remains for Claude Code and Codex; all skills-only plugins have been removed from the marketplaces. Retire the old coding, writing, and repo-opinions plugin installations in your harness when adopting the bundles. Update the harness plugin to its hooks-only version rather than removing it if you still want dialogue capture or window titles.
+The [Claude marketplace](.claude-plugin/marketplace.json) offers `harness@agents` for [window titles](plugins/harness/README.md) and `mermaid-kitty@agents` for [inline Mermaid diagrams](plugins/mermaid-kitty/README.md).
 
-For Codex, add this checkout as a local marketplace and enable its `harness` plugin through Codex's plugin interface:
-
-```bash
-codex plugin marketplace add /absolute/path/to/agents
-```
-
-The Claude marketplace also exposes the `mermaid-kitty` mod. See the [hook reference](plugins/harness/README.md) for behavior and log schema. Codex does not directly run Pi extensions.
+For dialogue capture in Claude Code, Codex, or Pi, use [Botlake Identity](https://github.com/codethread/botlake/blob/main/plugins/identity/README.md#capture-dialogue-locally). The Agents Codex marketplace is empty, but an installed copy can still run from Codex’s cache. Remove it with `codex plugin remove harness@agents`.
 
 ## Development
 

@@ -33,6 +33,6 @@ When the installed or writer version is missing from the table, record it by fol
 
 ## 3. Prefer stable sources
 
-Start with the harness reference's stable dialogue log and cost tool. On hosts with Botlake Identity capture opted in, Identity writes to the same path using [dialogue schema v1](https://github.com/codethread/agents/blob/main/plugins/harness/README.md#schema-v1). Use the optional `botlake` object as source evidence; a prompt event, user role, or missing evidence does not prove human authorship.
+Start with the harness reference's stable dialogue log and cost tool. [Botlake Identity](https://github.com/codethread/botlake/blob/main/plugins/identity/README.md#capture-dialogue-locally) produces schema-v1 records with a `botlake` evidence envelope. Use those records for dialogue; a prompt event, user role, or missing evidence does not prove human authorship.
 
-If writers overlapped, correlate repeated records with the native turn or message IDs before counting them. Do not deduplicate on text alone: a person can send the same words twice. Use the versioned native transcript for missing or malformed logs and for questions the stable log cannot answer, such as stronger attribution evidence or voice segments. Keep uncertain inputs separate from attributed human messages.
+Correlate repeated records with native turn or message IDs before counting them. Do not deduplicate on text alone: a person can send the same words twice. Use the versioned native transcript for missing or malformed logs and for questions the stable log cannot answer, such as stronger attribution evidence or voice segments. Keep uncertain inputs separate from attributed human messages.

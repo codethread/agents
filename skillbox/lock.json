@@ -171,7 +171,7 @@
           "path": "skillbox/harness/tmux"
         }
       ],
-      "sourceHash": "533debb0ad609b9a5fe273043e86508945fd5ae1ba85df67173256caaa8b231a"
+      "sourceHash": "7bf6c4e013ce00c9d4efc4fb735a6cc1cbeaf65dc5de584277238ff3080c4af3"
     },
     "libs": {
       "members": [
@@ -336,7 +336,7 @@
     "agent-session-introspection": {
       "bundle": "harness",
       "directory": "agent-session-introspection",
-      "hash": "7ad064c5045a63e3480401b81aaf5a5d69ac0e2c5bcddf125848a31dc90dbb7f"
+      "hash": "8848a023a2f343f4ae92716cf27be48f19187e8e7a0e470ab601d643b5267ff3"
     },
     "bench": {
       "bundle": "harness",

@@ -1,4 +1,5 @@
-- [Harness hooks and dialogue schema](../plugins/harness/README.md)
+- [Claude Code window titles](../plugins/harness/README.md)
+- [Pi dialogue diagnostics](../pi/extensions/dialogue-capture/README.md)
 
 ## Specifications
 

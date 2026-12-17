@@ -1,56 +1,13 @@
 {
 	"name": "harness",
-	"description": "Dialogue-capture and window-title hooks for Claude Code.",
+	"description": "Name the terminal window from the first Claude Code prompt.",
 	"hooks": {
 		"UserPromptSubmit": [
 			{
 				"hooks": [
 					{
 						"type": "command",
-						"command": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/capture.sh",
-						"args": []
-					}
-				]
-			},
-			{
-				"hooks": [
-					{
-						"type": "command",
 						"command": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/window-title.sh",
-						"args": []
-					}
-				]
-			}
-		],
-		"Stop": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/capture.sh",
-						"args": []
-					}
-				]
-			}
-		],
-		"PostToolUse": [
-			{
-				"matcher": "Read|Edit|Write|NotebookEdit",
-				"hooks": [
-					{
-						"type": "command",
-						"command": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/capture.sh",
-						"args": []
-					}
-				]
-			}
-		],
-		"SessionEnd": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/hooks/capture.sh",
 						"args": []
 					}
 				]
