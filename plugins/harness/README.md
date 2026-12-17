@@ -14,9 +14,13 @@ Claude Code's on-disk session transcripts are officially internal and can change
 
 Pi sessions get the same treatment from this repo's `pi/extensions/dialogue-capture` extension, which writes the same schema to the sibling `pi-dialogue/` directory (Pi-specific mapping and divergences in that extension's README). Codex sessions get the same forward-only treatment from `capture.sh`, which writes to the sibling `codex-dialogue/` directory.
 
-The schema tables and queries below are the shared reference for all harness dialogue logs.
+### Writer selection
 
-`.claude-plugin/hooks/capture.sh` listens to four events and appends one JSON object per line to:
+By default, Agents writes the dialogue logs. On hosts configured for Botlake Identity dialogue capture, a regular, non-symlink file at `${XDG_STATE_HOME:-$HOME/.local/state}/botlake/dialogue.enabled` makes these Codex and Claude hooks and the Agents Pi extension skip all dialogue writes, including Codex raw debug capture. The state root must be absolute. Botlake Identity writes to the same per-harness paths using schema v1. The marker does not enable or install the Identity plugin; opt in only after that plugin is ready in the harnesses you use. Removing the marker restores the Agents writers. Claude window titles and Pi's debug reader work either way.
+
+Older Agents plugin copies do not honor the marker. During rollout, overlapping writers can append records for the same turn. Check writer evidence and native session records before counting or attributing duplicate-looking entries.
+
+The schema tables and queries below are the shared reference for all harness dialogue logs. The Agents Claude hook listens to four events and appends one JSON object per line to:
 
 ```text
 ${XDG_STATE_HOME:-$HOME/.local/state}/claude-dialogue/<session_id>.jsonl
@@ -30,7 +34,7 @@ ${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue/<session_id>.jsonl
 
 ### Schema (v1)
 
-Every record shares an envelope.
+Every record shares an envelope. The hook mappings below describe the Agents writers; producers can differ in which events and fields they observe.
 
 | Field            | Value                                                                                                                                                           |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -42,6 +46,18 @@ Every record shares an envelope.
 | `cwd`            | Working directory when the event fired                                                                                                                          |
 | `model`          | Active model id when known, otherwise `null`. Claude reads the latest assistant `message.model` from the transcript for `reply` records; Pi uses `provider/id`. |
 | `thinking_level` | Active thinking/effort level when known, otherwise `null`. Claude maps hook `effort.level` / `$CLAUDE_EFFORT`; Pi maps `pi.getThinkingLevel()`.                 |
+
+Botlake Identity records can also carry an optional `botlake` object:
+
+| Field in `botlake` | Value                                                                           |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `managed`          | Boolean: a Botlake-managed invocation (`BL_RUN_REFERENCE`)                      |
+| `run_id`           | Bound Botlake run ID, or `null`                                                 |
+| `mode`             | Pi `ctx.mode`, Claude `CLAUDE_CODE_ENTRYPOINT`, or `null`; Codex uses `null`    |
+| `source`           | Pi `input.source` when available, otherwise `null`; Claude and Codex use `null` |
+| `transcript_path`  | Native transcript path when available, otherwise `null`                         |
+
+These fields are evidence, not authorship labels. A prompt event or Pi source `interactive` does not prove a person typed the text. A record without `botlake` does not establish authorship either.
 
 Per-event fields:
 
@@ -87,7 +103,7 @@ jq -r 'select(.event=="file" and .tool!="Read") |
 rg -l --fixed-strings "\"cwd\":\"$PWD\"" "$DLG_DIR"/*.jsonl | xargs ls -t 2>/dev/null | head -1
 ```
 
-### Caveats
+### Caveats for the Agents writers
 
 - **Forward-only**: sessions run before the plugin (or with it disabled) have no log; use the harness's native session transcript for those.
 - `reply` records come from the `Stop` hook, which does not fire on user interrupts — an interrupted turn has a `prompt` with no matching `reply`.
@@ -95,7 +111,7 @@ rg -l --fixed-strings "\"cwd\":\"$PWD\"" "$DLG_DIR"/*.jsonl | xargs ls -t 2>/dev
 - `prompt` text is the raw submission: slash commands appear as typed (e.g. `/goal ...`), not expanded.
 - Claude does not expose the active model on per-turn hook payloads. The capture hook reads the latest assistant `message.model` from the transcript for `reply` records; prompt/file/session-end records use `null` rather than guessing from a previous turn. Claude thinking is `effort.level`; it is captured only when the hook payload or `$CLAUDE_EFFORT` provides it.
 - Codex capture is forward-only and does not parse `~/.codex/sessions`. Unsupported fields stay `null`; `reply` records are emitted only if the `Stop` hook payload contains final assistant text. There is no Codex `SessionEnd` hook in the current manual, so Codex logs `session_start` but not `session_end`.
-- Codex raw hook payload debugging: launch a fresh Codex process with `CODEX_DIALOGUE_CAPTURE_DEBUG=1`; raw payloads append to `${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue/debug/raw.jsonl`.
+- When Agents owns Codex capture, launch a fresh Codex process with `CODEX_DIALOGUE_CAPTURE_DEBUG=1` to append raw hook payloads to `${XDG_STATE_HOME:-$HOME/.local/state}/codex-dialogue/debug/raw.jsonl`.
 - The capture script never blocks a session: on any failure (missing `jq`, unwritable state dir) it exits 0 and drops the record.
 - Cost/token accounting is out of scope; use `ccusage`.
 

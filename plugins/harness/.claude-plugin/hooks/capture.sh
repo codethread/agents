@@ -11,7 +11,11 @@ set -u
 # synthetic dialogue.
 [ -n "${HARNESS_WINDOW_TITLE_CHILD:-}" ] && exit 0
 
-dir="${XDG_STATE_HOME:-$HOME/.local/state}/claude-dialogue"
+state_home="${XDG_STATE_HOME:-$HOME/.local/state}"
+marker="$state_home/botlake/dialogue.enabled"
+[[ "$state_home" == /* && -f "$marker" && ! -L "$marker" ]] && exit 0
+
+dir="$state_home/claude-dialogue"
 mkdir -p "$dir" 2>/dev/null || exit 0
 
 payload=$(cat) || exit 0

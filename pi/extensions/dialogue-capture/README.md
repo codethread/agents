@@ -6,9 +6,9 @@ Pi counterpart of the Claude harness plugin's dialogue-capture hooks. Appends st
 ${XDG_STATE_HOME:-$HOME/.local/state}/pi-dialogue/<session-id>.jsonl
 ```
 
-The schema is owned by this repo and shared with the Claude log (`claude-dialogue/` sibling directory); `plugins/harness/README.md` is the schema reference and jq cookbook. Downstream Q&A extraction tooling should consume these logs, not raw session files.
+Prefer the dialogue log for Q&A extraction. The [harness plugin README](../../../plugins/harness/README.md) describes the shared schema, jq queries and Botlake Identity opt-in. On an opted-in host, Agents skips all Pi dialogue writes and Botlake Identity supplies the log at the same path. Both debug readers remain available.
 
-## Event mapping
+## Agents event mapping
 
 | Record        | Pi event             | Notes                                                                    |
 | ------------- | -------------------- | ------------------------------------------------------------------------ |
