@@ -7,9 +7,10 @@ Small index for the extensions shipped in this package. See each extension folde
 
 ## Provider policy
 
-| Extension                                            | Summary                                                                 |
-| ---------------------------------------------------- | ----------------------------------------------------------------------- |
-| [`provider-override`](./provider-override/README.md) | Rewrite managed providers such as `openai`/`openai-codex` based on cwd. |
+| Extension                                            | Summary                                                                                                         |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [`provider-override`](./provider-override/README.md) | Rewrite managed providers such as `openai`/`openai-codex` based on cwd.                                         |
+| [`account-guard`](./account-guard/README.md)         | Run `account-guard` before each tool call with the policy for the active provider or cwd. Inert without config. |
 
 ## Tools
 

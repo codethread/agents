@@ -38,6 +38,7 @@
 		"extensions": [
 			"./pi/extensions/system-prompt/index.ts",
 			"./pi/extensions/provider-override/index.ts",
+			"./pi/extensions/account-guard/index.ts",
 			"./pi/extensions/dialogue-capture/index.ts",
 			"./pi/extensions/tools",
 			"./pi/extensions/ui",

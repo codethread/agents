@@ -39,7 +39,7 @@ The package includes:
 - built-in tool replacements;
 - explicitly authorized [self-termination](pi/extensions/tools/self-terminate/README.md), with graceful Pi shutdown and optional Rex tab cleanup;
 - prompt history, status, and other optional UI extensions;
-- provider and project-rule helpers;
+- provider and project-rule helpers, and an [account guard](pi/extensions/account-guard/README.md) that checks each tool call against the active account's policy;
 - session-only MCP servers from JSON or files with `--mcp-config <json|file>`.
 
 ## Rosé Pine themes
