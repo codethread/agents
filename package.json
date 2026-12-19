@@ -18,7 +18,7 @@
 		"changelog.json",
 		"bun.lock"
 	],
-	"packageManager": "bun@1.4.2",
+	"packageManager": "bun@1.5.0",
 	"scripts": {
 		"format": "prettier --write .",
 		"lint": "eslint .",
@@ -65,7 +65,7 @@
 		"@earendil-works/pi-tui": "1.5.0",
 		"@eslint/js": "^9.39.5",
 		"@gaodes/pi-test-harness": "^1.0.3",
-		"@types/bun": "1.4.4",
+		"@types/bun": "1.5.0",
 		"@types/ms": "^2.1.0",
 		"@types/node": "^24.19.2",
 		"@types/nunjucks": "^3.2.6",
