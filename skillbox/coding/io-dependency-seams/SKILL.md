@@ -13,7 +13,7 @@ Always pass I/O dependencies into application functions as injected functions or
 
 Expose named domain operations, not a generic `execute(argv)` mock. Keep dependency-specific concepts explicit when a generic facade would merely rename them; typed injection does not imply interchangeability. A domain facade earns its place by hiding or translating those details with explicit semantics.
 
-For adapter fidelity and the split between consumer and live tests, follow [Contract Testing](../testing/SKILL.md#integration-testing).
+For adapter fidelity and the split between consumer and live tests, follow [Prove parity at the seam]({{link references/migrate.md}}#4-prove-parity-at-the-seam).
 
 ## Choose the relevant guidance
 
@@ -27,8 +27,8 @@ I/O boundary -> matching I/O guide -> local seam
                            +-- yes --> migration guide
 ```
 
-- **Subprocesses or CLIs:** follow the [CLI guide](references/cli.md).
-- **Network calls:** follow the [network guide](references/network.md).
-- **Shared module extraction or migration to a shared test adapter:** follow the [migration guide](references/migrate.md) alongside the relevant I/O guide.
+- **Subprocesses or CLIs:** follow the [CLI guide]({{link references/cli.md}}).
+- **Network calls:** follow the [network guide]({{link references/network.md}}).
+- **Shared module extraction or migration to a shared test adapter:** follow the [migration guide]({{link references/migrate.md}}) alongside the relevant I/O guide.
 
 For other I/O, apply the injection rule and use the migration guide when relevant.

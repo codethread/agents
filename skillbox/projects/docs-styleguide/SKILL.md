@@ -11,9 +11,9 @@ Write for the reader's current task: what they need to do, decide or understand 
 
 Read the references for the document or section being edited; a mixed task may need more than one.
 
-- **README or user guide:** read [User documentation](references/user-docs.md) for audience, placement and example-led explanation.
-- **AGENTS.md, CLAUDE.md, skill or other agent-facing instructions:** read [Agent instructions](references/agent-instructions.md) for durable rules, task procedures and known-environment adaptations.
-- **Workflow description:** read [Workflows](references/workflows.md) before choosing steps, ASCII or a diagram.
+- **README or user guide:** read [User documentation]({{link references/user-docs.md}}) for audience, placement and example-led explanation.
+- **AGENTS.md, CLAUDE.md, skill or other agent-facing instructions:** read [Agent instructions]({{link references/agent-instructions.md}}) for durable rules, task procedures and known-environment adaptations.
+- **Workflow description:** read [Workflows]({{link references/workflows.md}}) before choosing steps, ASCII or a diagram.
 
 ## Shared prose principles
 

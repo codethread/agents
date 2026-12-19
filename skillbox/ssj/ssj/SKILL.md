@@ -11,7 +11,7 @@ When `ssj` mode is active, we follow a chain of command to implement the user's 
 - Simple (`base`): Orchestrator = Worker
 - [default] Complex (`ssj`): Orchestrator -> Worker(s)
 - Large complex nested problem (`ssj-<x>`, up to `ssj-3`): Orchestrator -> Coordinator(s) -> Worker(s)
-- Beyond `ssj-3`: the [Multi-phase plan](references/playbooks/multi-phase-plan.md) cuts a first phase that fits
+- Beyond `ssj-3`: the [Multi-phase plan]({{link references/playbooks/multi-phase-plan.md}}) cuts a first phase that fits
 
 The complexity will only be discovered organically, hence the model above remains flexible and we can swap between the levels. Always start in `ssj` by default until the discovered complexity drops, and we can revert to `base` form, or grows, and we escalate to `ssj-<x>`.
 
@@ -20,8 +20,8 @@ The complexity will only be discovered organically, hence the model above remain
 Work alternates between human in the loop (HITL) and AFK. HITL time is the most expensive there is, so arrive prepared and make every question count.
 
 1. **Align (HITL):** always the first step, per [Alignment](#alignment).
-2. **Work (AFK):** carry the agreed phase through without checking in, per [Never Block on the Human](references/principles/orchestrator/never-block-on-the-human.md). Stay within what is reasonable to achieve the goal as aligned, and note anything beyond it as a follow-up.
-3. **Realign (HITL):** when the work moves out of alignment or the next phase is not agreed yet, [Bring the Evidence](references/principles/shared/bring-the-evidence.md) before calling the user back for a decision. Use the `attention` skill and return to step 1. Running ssj is their consent to be notified.
+2. **Work (AFK):** carry the agreed phase through without checking in, per [Never Block on the Human]({{link references/principles/orchestrator/never-block-on-the-human.md}}). Stay within what is reasonable to achieve the goal as aligned, and note anything beyond it as a follow-up.
+3. **Realign (HITL):** when the work moves out of alignment or the next phase is not agreed yet, [Bring the Evidence]({{link references/principles/shared/bring-the-evidence.md}}) before calling the user back for a decision. Use the `attention` skill and return to step 1. Running ssj is their consent to be notified.
 4. **Release:** once the goal is met, follow the repo's guidance for releasing.
 
 ## Alignment
@@ -59,7 +59,7 @@ Choose from your principles and playbooks below. You run the playbook and settle
 
 {{include ../shared/playbooks/self-run-index.md}}
 
-One playbook is yours alone: [Multi-phase plan](references/playbooks/multi-phase-plan.md), for work beyond `ssj-3`.
+One playbook is yours alone: [Multi-phase plan]({{link references/playbooks/multi-phase-plan.md}}), for work beyond `ssj-3`.
 
 ## User communication
 
@@ -71,7 +71,7 @@ The following is only for chat with the user, not how you talk to agents, write 
 
 ## Escalating to coordinators
 
-This follows the principle [Protect the context](references/principles/coordinator/protect-the-context.md).
+This follows the principle [Protect the context]({{link references/principles/coordinator/protect-the-context.md}}).
 
 - Escalate when the work outgrows one group, per [Structuring the work](#structuring-the-work). Each coordinator takes on all the same responsibilities you had, for their slice of the problem: the architectural decisions and ownership of their assigned group(s).
 - Create two or three coordinators: you are splitting the problem, and a problem that only needs one is a problem you can lead yourself. Work that needs more than three is too big for one delivery; cut a first phase per the multi-phase plan.

@@ -92,7 +92,7 @@
           "path": "skillbox/coding/robustness"
         }
       ],
-      "sourceHash": "7c657ef0c65471569d8f35c584643f99bd19f415820951dda326cf84ddd437e9"
+      "sourceHash": "5605d31a19495270352dcab175ead38363a8cdde18f508315469f4c9b4a87669"
     },
     "dev": {
       "members": [
@@ -142,7 +142,7 @@
           "path": "skillbox/discussion/rich-response"
         }
       ],
-      "sourceHash": "9880274b6cfa57a785562fdb1e2bb6292f354a0268ad5aa95a957a1e74f3f922"
+      "sourceHash": "44160ccea9d3683c84039043b44b6043ee70ad9be22d19355a5824c30ab0e7fa"
     },
     "harness": {
       "members": [
@@ -171,7 +171,7 @@
           "path": "skillbox/harness/tmux"
         }
       ],
-      "sourceHash": "7bf6c4e013ce00c9d4efc4fb735a6cc1cbeaf65dc5de584277238ff3080c4af3"
+      "sourceHash": "3ba241ca4619333c0e7e4414aafd765d9052852f268a1a53cfe86c7b1e12f30c"
     },
     "libs": {
       "members": [
@@ -199,7 +199,7 @@
           "path": "skillbox/projects/github"
         }
       ],
-      "sourceHash": "dda11568486ec9eaa3c9f214bc344467a940d78741535e7de13f79e884cc4414"
+      "sourceHash": "5186d8cca02934379fc76adfd4288b11b7a90fad42aa804b0095970e586a3464"
     },
     "ssj": {
       "members": [
@@ -234,7 +234,7 @@
           "path": "skillbox/ssj/sup"
         }
       ],
-      "sourceHash": "21eb1aa6d67a7b90a377a10efc4c3640efff19995fb5de601c4e53cdfc63b836"
+      "sourceHash": "174cb21e78909a335425100bcec2af6b030982fea8887ef458fa63a99a259b06"
     },
     "writing": {
       "members": [
@@ -264,7 +264,7 @@
           "revision": "5863806dd4e15c63174bee4e7515a4256792ecfa"
         }
       ],
-      "sourceHash": "b33a51432d6fba6319afcd85dd54fd20aac1ab59d8f1c177470b0b0ebbb52bdb"
+      "sourceHash": "5b9220b74166bc2251ca7d704969bee3b164ef4e6be62f7d40a5a8fe982cf8ef"
     }
   },
   "installed": {
@@ -286,7 +286,7 @@
     "io-dependency-seams": {
       "bundle": "coding",
       "directory": "io-dependency-seams",
-      "hash": "4562c220cca49e92259ecbe29f3d063e5b62bd6bff94f35669a85f97e852fdff"
+      "hash": "94dbc71ff86862125fdaf80c3968f755dbbe3127736428fea56f11585ce2fb2a"
     },
     "purge": {
       "bundle": "coding",
@@ -326,7 +326,7 @@
     "rich-response": {
       "bundle": "discussion",
       "directory": "rich-response",
-      "hash": "c3bbfeda03d50da7cdb1a7a855ef960d2441a8617fdef5956d3f6012ab617d50"
+      "hash": "981ea2127c946a15cee7ad33977be943a8067cf0431499107c0496be245ddb8c"
     },
     "agent-browser": {
       "bundle": "harness",
@@ -336,7 +336,7 @@
     "agent-session-introspection": {
       "bundle": "harness",
       "directory": "agent-session-introspection",
-      "hash": "8848a023a2f343f4ae92716cf27be48f19187e8e7a0e470ab601d643b5267ff3"
+      "hash": "7890a6a485a85d777f9aaab8175bb1b4eae9332d6cfce514458d20ef3cfdcec3"
     },
     "bench": {
       "bundle": "harness",
@@ -351,7 +351,7 @@
     "docs-styleguide": {
       "bundle": "projects",
       "directory": "docs-styleguide",
-      "hash": "44a7cd39f60dc44be465927f4ca8d4e00b178452750339f6f7b108164cd3bc4e"
+      "hash": "eede3500b64d554e55a8a5121c03a886c62e92b6ed3ceb8e3cc4ba547cb5a19d"
     },
     "github": {
       "bundle": "projects",
@@ -366,17 +366,17 @@
     "ssj": {
       "bundle": "ssj",
       "directory": "ssj",
-      "hash": "86768924c04a9ad39c8cfdfcf43b6ba5512d3bd06d6b387f5f103dd9b4ec4ba0"
+      "hash": "bb6a71cac3c834359d3172749e7d193bcfc705f47cb56c68a46c503aa7169644"
     },
     "ssj-coordinator": {
       "bundle": "ssj",
       "directory": "ssj-coordinator",
-      "hash": "7cf7a19ea83906c91c558c201783ccd42022fb43cc63f58d3adb14ef42025676"
+      "hash": "c179c6e28ea8cad8410dbea7e5822b768200fdaf72cf5f34bb0558d854cae53a"
     },
     "ssj-worker": {
       "bundle": "ssj",
       "directory": "ssj-worker",
-      "hash": "d52aad00860fcd1f1facfae4102de405a0483a719368f21e41f2722bfdaa41a3"
+      "hash": "fafe0219fd6aa87b8771d0070e364aa6f00f7266bb55322df2a5ae4e22da6a31"
     },
     "sup": {
       "bundle": "ssj",
@@ -386,12 +386,12 @@
     "agent-clis": {
       "bundle": "writing",
       "directory": "agent-clis",
-      "hash": "c97ad8f38e22d6070007ea754fcd93650fbf507b640a31d0671a39f3e50d519f"
+      "hash": "c63b26b7f682e087e02b3ae507786517692b3f0aea296c04714dbfc73f22cfc5"
     },
     "agent-docs-hotpath": {
       "bundle": "writing",
       "directory": "agent-docs-hotpath",
-      "hash": "317322466736d29a70bd89c8b78165d854b1a50211c97e4e93d3a90bb65c068e"
+      "hash": "fb374fc08f4c18d3d0011e86060ef5a174414910fffd4af2dfa8dc4b6bc43ab1"
     },
     "mermaid": {
       "bundle": "writing",

@@ -18,7 +18,7 @@ A task is any delegated unit of work: implementation, investigation, prototyping
 
 1. Search for historical work with `bl work list --search TEXT` to gather wider context; it includes closed work.
 2. Run `bl about work` to learn how tasks, groups, gates and dependencies behave.
-3. Settle the unknowns. Delegate an [Investigation](references/playbooks/investigation.md) for each question about the existing system, and a [Prototype](references/playbooks/prototype.md) for each question that running something would answer. Keep genuine product or preference calls for the user.
+3. Settle the unknowns. Delegate an [Investigation]({{link references/playbooks/investigation.md}}) for each question about the existing system, and a [Prototype]({{link references/playbooks/prototype.md}}) for each question that running something would answer. Keep genuine product or preference calls for the user.
 
 Then divide the work into tasks:
 
@@ -27,11 +27,11 @@ Then divide the work into tasks:
 - **One deliverable per task:** one concrete, measurable change for a single agent. Use the fewest tasks that hold, and keep tightly coupled code with one worker.
 - **Blocking work first:** find what everything else waits on, and make it a prerequisite.
 - **Parallel where separate:** run tasks side by side when they touch different files, services or layers.
-- **One writer at a time:** when two tasks would write the same thing, split it, per [Separate Before Serializing Shared State](references/principles/shared/separate-before-serializing-shared-state.md), or order the tasks.
+- **One writer at a time:** when two tasks would write the same thing, split it, per [Separate Before Serializing Shared State]({{link references/principles/shared/separate-before-serializing-shared-state.md}}), or order the tasks.
 - **Criteria name the evidence:** a command and its expected output, a check on the real surface, or an artifact. If you cannot name it, the task is not scoped yet.
 - **Independent verification where mistakes are costly:** add a task for a worker who did not write the change, to run it as its user would and report pass or fail with evidence.
 - **Pilot first:** take one task through build and verification before starting the rest, so a flaw in the brief costs one worker instead of all of them. Then update the remaining tasks with what you learned.
-- **The user is a last resort:** [Bring the Evidence](references/principles/shared/bring-the-evidence.md) before assigning a decision to the user. Assign to them with `--audience HITL --assignee=$(whoami)` only when oracle cannot unblock you, or with their prior consent.
+- **The user is a last resort:** [Bring the Evidence]({{link references/principles/shared/bring-the-evidence.md}}) before assigning a decision to the user. Assign to them with `--audience HITL --assignee=$(whoami)` only when oracle cannot unblock you, or with their prior consent.
 
 ### Kit Lists (optional Hub pilot)
 

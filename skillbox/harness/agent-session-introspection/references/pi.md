@@ -6,16 +6,16 @@ Operational notes and a small jq cookbook for inspecting Pi session files.
 
 The session header's `version` is the **file-format version**, not the Pi release. Use explicit release metadata when available; a header value of `3` alone does not identify a Pi release.
 
-| Harness version            | Schema reference                                           | Verification                                                             |
-| -------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `1.10.0` (Pi-Bolt `1.4.9`) | [Scoped input evidence](#pi-1100-input-evidence)           | Observed format 3 and print/JSON input source; no full schema comparison |
-| `1.0.0`                    | [references/pi/0.99.1.md](pi/0.99.1.md)                    | No change — verified 2026-10-02                                          |
-| `0.99.1`                   | [references/pi/0.99.1.md](pi/0.99.1.md) — latest reference | Changed — message fields; no new entry types                             |
-| `0.87.1`                   | [references/pi/0.87.1.md](pi/0.87.1.md)                    | Baseline                                                                 |
+| Harness version            | Schema reference                                                    | Verification                                                             |
+| -------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `1.10.0` (Pi-Bolt `1.4.9`) | [Scoped input evidence](#pi-1100-input-evidence)                    | Observed format 3 and print/JSON input source; no full schema comparison |
+| `1.0.0`                    | [references/pi/0.99.1.md]({{link pi/0.99.1.md}})                    | No change — verified 2026-10-02                                          |
+| `0.99.1`                   | [references/pi/0.99.1.md]({{link pi/0.99.1.md}}) — latest reference | Changed — message fields; no new entry types                             |
+| `0.87.1`                   | [references/pi/0.87.1.md]({{link pi/0.87.1.md}})                    | Baseline                                                                 |
 
 ### Pi 1.10.0 input evidence
 
-Local verification on 2026-12-17 used Pi `1.10.0` (Pi-Bolt `1.4.9`). The installed extension docs distinguish `ctx.mode` from the `input` event's `source`. Isolated `--print` and `--mode json` submissions both reported `input.source: "interactive"`; use `ctx.mode` and Botlake managed-run evidence rather than assuming `interactive` means someone typed the text. The sampled native session used file format 3, and the user message carried role, content and timestamp, not equivalent input-source evidence. Use the [latest full reference](pi/0.99.1.md) as a starting point and verify fields not covered here before relying on them.
+Local verification on 2026-12-17 used Pi `1.10.0` (Pi-Bolt `1.4.9`). The installed extension docs distinguish `ctx.mode` from the `input` event's `source`. Isolated `--print` and `--mode json` submissions both reported `input.source: "interactive"`; use `ctx.mode` and Botlake managed-run evidence rather than assuming `interactive` means someone typed the text. The sampled native session used file format 3, and the user message carried role, content and timestamp, not equivalent input-source evidence. Use the [latest full reference]({{link pi/0.99.1.md}}) as a starting point and verify fields not covered here before relying on them.
 
 ## Prefer the stable dialogue log for dialogue
 

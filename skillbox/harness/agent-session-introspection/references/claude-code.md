@@ -7,10 +7,10 @@ transcripts.
 
 Writer version: `version` on conversation entries. A resumed session can contain entries from several Claude Code versions.
 
-| Harness version | Schema reference                                     | Verification                                                     |
-| --------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
-| `2.1.346`       | [2.1.346](claude-code/2.1.346.md) — latest reference | Scoped: typed, queued, task-notification and SDK source evidence |
-| `2.1.223`       | [2.1.223](claude-code/2.1.223.md)                    | Baseline                                                         |
+| Harness version | Schema reference                                              | Verification                                                     |
+| --------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `2.1.346`       | [2.1.346]({{link claude-code/2.1.346.md}}) — latest reference | Scoped: typed, queued, task-notification and SDK source evidence |
+| `2.1.223`       | [2.1.223]({{link claude-code/2.1.223.md}})                    | Baseline                                                         |
 
 ## Prefer stable sources first
 

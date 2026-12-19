@@ -37,4 +37,4 @@ Discuss a repository-owned loading map with the user before creating one; reuse 
 
 ## "Show me"
 
-When asked what agents will see or read for a session or task, read [Show me](references/show-me.md) for reading-trigger maps, required versus possible loads, likelihood scores and context-cost reporting.
+When asked what agents will see or read for a session or task, read [Show me]({{link references/show-me.md}}) for reading-trigger maps, required versus possible loads, likelihood scores and context-cost reporting.

@@ -7,7 +7,7 @@ description: Design, implement or review agent-facing CLIs, including JSON outpu
 
 Design each response around the caller's next decision, not the backing storage record.
 
-Follow the repository's CLI guidance and established command patterns. For gaps in JSON output (envelopes, errors and exit codes), streaming, or bundled agent instructions (`skills list/get/file`), read the relevant section of [CLI conventions](references/cli-conventions.md) as a starting point. Repository conventions take precedence.
+Follow the repository's CLI guidance and established command patterns. For gaps in JSON output (envelopes, errors and exit codes), streaming, or bundled agent instructions (`skills list/get/file`), read the relevant section of [CLI conventions]({{link references/cli-conventions.md}}) as a starting point. Repository conventions take precedence.
 
 ## Make the interface discoverable
 

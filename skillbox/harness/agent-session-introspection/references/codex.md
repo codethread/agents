@@ -6,14 +6,14 @@ Operational notes and a small jq cookbook for inspecting Codex session history.
 
 Writer version: `session_meta.payload.cli_version` in raw rollouts. The desktop app can run a different version from the shell CLI.
 
-| Harness version      | Schema reference                                                             | Verification                                                       |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `0.178.0-alpha.5`    | [Desktop client input](codex/0.176.0-alpha.10.md#additional-scoped-evidence) | Scoped: ordinary client-input records and `client_id`              |
-| `0.177.4`            | [CLI exec source](codex/0.176.0-alpha.10.md#additional-scoped-evidence)      | Scoped: isolated `exec` submission and rollout source              |
-| `0.176.0-alpha.10`   | [0.176.0-alpha.10](codex/0.176.0-alpha.10.md) — latest reference             | Observed realtime roles and desktop client versus handoff evidence |
-| `0.165.0-alpha.1.2`  | [references/codex/0.165.0-alpha.1.2.md](codex/0.165.0-alpha.1.2.md)          | Observed final-answer phase and realtime transcript stream         |
-| `0.156.1`            | [references/codex/0.156.1.md](codex/0.156.1.md)                              | Baseline                                                           |
-| `0.155.0-alpha.16.4` | [references/codex/0.156.1.md](codex/0.156.1.md)                              | Yes — covered rollout fields match local app records               |
+| Harness version      | Schema reference                                                                      | Verification                                                       |
+| -------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `0.178.0-alpha.5`    | [Desktop client input]({{link codex/0.176.0-alpha.10.md}}#additional-scoped-evidence) | Scoped: ordinary client-input records and `client_id`              |
+| `0.177.4`            | [CLI exec source]({{link codex/0.176.0-alpha.10.md}}#additional-scoped-evidence)      | Scoped: isolated `exec` submission and rollout source              |
+| `0.176.0-alpha.10`   | [0.176.0-alpha.10]({{link codex/0.176.0-alpha.10.md}}) — latest reference             | Observed realtime roles and desktop client versus handoff evidence |
+| `0.165.0-alpha.1.2`  | [references/codex/0.165.0-alpha.1.2.md]({{link codex/0.165.0-alpha.1.2.md}})          | Observed final-answer phase and realtime transcript stream         |
+| `0.156.1`            | [references/codex/0.156.1.md]({{link codex/0.156.1.md}})                              | Baseline                                                           |
+| `0.155.0-alpha.16.4` | [references/codex/0.156.1.md]({{link codex/0.156.1.md}})                              | Yes — covered rollout fields match local app records               |
 
 ## Prefer the stable dialogue log
 

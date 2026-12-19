@@ -7,7 +7,7 @@ description: "Render responses as HTML and open them in the browser when request
 
 ## Choose the flow
 
-For a static rich document, follow the procedure below, publish it, and continue the conversation. Only on an explicit user request for a questionnaire or alignment check, read [Live questionnaires](questionnaires.md) and wait for the user’s Markdown answer file.
+For a static rich document, follow the procedure below, publish it, and continue the conversation. Only on an explicit user request for a questionnaire or alignment check, read [Live questionnaires]({{link questionnaires.md}}) and wait for the user’s Markdown answer file.
 
 ## When to use
 
@@ -139,4 +139,4 @@ Use a local `dot -Tsvg` step only when browser rendering is unsuitable, such as 
 
 ## Maintenance
 
-For changes to the template or rendering runtime, read [Maintainer reference](maintainer.md).
+For changes to the template or rendering runtime, read [Maintainer reference]({{link maintainer.md}}).

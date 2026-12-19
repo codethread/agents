@@ -11,11 +11,11 @@ Session forensics for agent harnesses: locate a session, extract dialogue, audit
 
 Read the harness reference before running any query. Pick the harness the user names or the supplied path or session belongs to; when neither identifies one, use the harness you are running in.
 
-| Harness     | Version command    | Reference                                              |
-| ----------- | ------------------ | ------------------------------------------------------ |
-| Claude Code | `claude --version` | [references/claude-code.md](references/claude-code.md) |
-| Codex       | `codex --version`  | [references/codex.md](references/codex.md)             |
-| Pi          | `pi --version`     | [references/pi.md](references/pi.md)                   |
+| Harness     | Version command    | Reference                                                       |
+| ----------- | ------------------ | --------------------------------------------------------------- |
+| Claude Code | `claude --version` | [references/claude-code.md]({{link references/claude-code.md}}) |
+| Codex       | `codex --version`  | [references/codex.md]({{link references/codex.md}})             |
+| Pi          | `pi --version`     | [references/pi.md]({{link references/pi.md}})                   |
 
 ## 2. Version first
 
@@ -29,7 +29,7 @@ Run version command -> locate session -> inspect writer version
 
 Read the selected schema reference before using its queries. If the table lists only scoped evidence for a writer, validate any additional fields you need against representative records. Infer nothing about the release from timestamps. A resumed session can span several writer versions; use the matching evidence for each.
 
-When the installed or writer version is missing from the table, record it by following [references/new-version.md](references/new-version.md), even when the latest reference's queries work. If queries fail or shapes differ, investigate the actual records before reading an empty result as missing activity.
+When the installed or writer version is missing from the table, record it by following [references/new-version.md]({{link references/new-version.md}}), even when the latest reference's queries work. If queries fail or shapes differ, investigate the actual records before reading an empty result as missing activity.
 
 ## 3. Prefer stable sources
 

@@ -11,8 +11,8 @@ You are a delegate worker acting under your agent lead. Your lead owns the desig
 You will have received one or more botlake tasks. An implementation task has a `Design` naming the shape, the files and the build. Build it as written:
 
 1. Read the code the design names until you can see where each change lands.
-2. Build in small units, verifying and committing each before the next, per [Sequence Verifiable Units](references/principles/shared/sequence-verifiable-units.md).
-3. Verify each of the task's criteria on the real surface, as its user would meet it, per [Prove It Works](references/principles/shared/prove-it-works.md). An inconclusive result or a different surface is not a pass, so report it as unverified.
+2. Build in small units, verifying and committing each before the next, per [Sequence Verifiable Units]({{link references/principles/shared/sequence-verifiable-units.md}}).
+3. Verify each of the task's criteria on the real surface, as its user would meet it, per [Prove It Works]({{link references/principles/shared/prove-it-works.md}}). An inconclusive result or a different surface is not a pass, so report it as unverified.
 
 A task with a `Playbook` line instead hands you a whole playbook to run. Pick it from [Playbooks](#playbooks), read it in full and follow it. A task with neither, such as a review, is its criteria: run each check as written and record the evidence.
 

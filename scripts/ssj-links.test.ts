@@ -104,7 +104,9 @@ it("installs each role as a self-contained skill matching the role table", () =>
 			}
 
 			const files = markdownFiles(root);
-			expect(files.filter((file) => readFileSync(file, "utf8").includes("{{include"))).toEqual([]);
+			expect(
+				files.filter((file) => /\{\{(?:include|link)\s/.test(readFileSync(file, "utf8"))),
+			).toEqual([]);
 			const broken = files.flatMap((file) =>
 				links(file)
 					.map(({ text, path, anchor }) => ({
@@ -176,16 +178,21 @@ function markdownFiles(directory: string): string[] {
 		.map((file) => join(directory, file));
 }
 
+/** Compare source references with the paths they install in the default mode. */
+function relativeLinks(file: string): string {
+	return readFileSync(file, "utf8").replace(/\{\{link ([^{}]+)\}\}/g, "$1");
+}
+
 /** A file's text after its frontmatter and leading blank lines, as an include inserts it. */
 function body(file: string): string {
-	return readFileSync(file, "utf8")
+	return relativeLinks(file)
 		.replace(/^---\n[\s\S]*?\n---\n/, "")
 		.replace(/^(?:[ \t]*\r?\n)+/, "");
 }
 
 /** Relative Markdown links outside fenced code. */
 function links(file: string): Link[] {
-	const source = readFileSync(file, "utf8").replace(/^```[\s\S]*?^```$/gm, "");
+	const source = relativeLinks(file).replace(/^```[\s\S]*?^```$/gm, "");
 	return [...source.matchAll(/\]\(([^)\s]+)\)/g)]
 		.map(([, text = ""]) => text)
 		.filter((text) => !/^[a-z]+:/.test(text))

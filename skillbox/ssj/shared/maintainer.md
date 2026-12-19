@@ -35,7 +35,7 @@ bun run --no-install skillbox files ssj --includes ssj-coordinator/SKILL.md --om
 bun run --no-install skillbox render ssj
 ```
 
-Includes resolve from their source file. Markdown links resolve from the installed file that contains them:
+Includes resolve from their source file. For a file link, use `[guide]({{link ./guide.md}})`. Skillbox checks the path relative to the installed file containing the link. Keep heading anchors outside the directive.
 
 - Role entries, and the `shared/` fragments they inline (indexes, delegation and templates), link through the role's own `references/`, for example `references/principles/shared/prove-it-works.md`, or to an anchor in the assembled role.
 - Principles and playbooks link relative to themselves; `references/` mirrors `shared/`, so those links work in every role that installs both ends.
@@ -43,7 +43,7 @@ Includes resolve from their source file. Markdown links resolve from the install
 
 Fragments carry no heading of their own; the role entry sets it, so the same fragment fits each role's outline. Templates are wrapped in a fenced block so a lead copies them whole.
 
-`scripts/ssj-links.test.ts` syncs the bundle in a disposable workspace and checks each installed role against the table above: what its `SKILL.md` inlines, that each reference installs as its shared source, that no `{{include` survives, and that every link and anchor resolves inside the role. It also fails when the stubs drift from `ROLE_REFERENCES`.
+`scripts/ssj-links.test.ts` syncs the bundle in a disposable workspace and checks each installed role against the table above: what its `SKILL.md` inlines, that each reference installs as its shared source, that no include or link directive survives, and that every link and anchor resolves inside the role. It also fails when the stubs drift from `ROLE_REFERENCES`.
 
 ## Direct references to principles
 
